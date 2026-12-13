@@ -3,7 +3,7 @@
 import json
 from datetime import date
 
-from rag_lab import COURSE
+from rag_lab import EXPERIMENTS
 from rag_lab.ontology import FACTS, Fact
 
 # 이 규정에서만 검토한 별칭이다. '확인서'라는 공통 접미사로 합치지 않는다.
@@ -39,7 +39,7 @@ def is_applicable(metadata: dict, departure: date, region: str) -> bool:
 
 def filter_versions(ranking: list[str], departure: date, region: str) -> list[str]:
     """개정 규정 V의 순위를 유지하며 조건에 맞는 원문만 남긴다."""
-    source = COURSE / "심화실험" / "개정규정.jsonl"
+    source = EXPERIMENTS / "개정규정.jsonl"
     records = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
     metadata = {row["doc_id"]: row["metadata"] for row in records}
     return [doc for doc in ranking if is_applicable(metadata[doc], departure, region)]

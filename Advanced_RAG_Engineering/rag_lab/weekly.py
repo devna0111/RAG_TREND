@@ -9,7 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 from types import ModuleType
 
-from rag_lab import COURSE
+from rag_lab import COURSE, PROJECTS
 from rag_lab.practice import run_lesson
 
 WEEKS = range(1, 13)
@@ -18,7 +18,7 @@ DEFAULT_RUN = COURSE / "lab" / "runs" / "weekly"
 
 def week_folder(week: int) -> Path:
     """번호가 일치하는 실습서 폴더 하나를 찾는다. 없는 번호나 중복 폴더는 거부한다."""
-    folders = list(COURSE.glob(f"{week:02}주차_*"))
+    folders = list(PROJECTS.glob(f"{week:02}주차_*"))
     if week not in WEEKS or len(folders) != 1:
         raise ValueError(f"{week:02}주차 실습서 폴더를 확인하세요.")
     return folders[0]
@@ -26,7 +26,7 @@ def week_folder(week: int) -> Path:
 
 def load_pipeline(week: int) -> ModuleType:
     """숫자로 시작하는 실습서 폴더에서 해당 주차의 src/pipeline.py를 불러온다."""
-    return import_module(f"{week_folder(week).name}.src.pipeline")
+    return import_module(f"{PROJECTS.name}.{week_folder(week).name}.src.pipeline")
 
 
 def _path(week: int, run_dir: Path | None) -> Path:

@@ -3,9 +3,9 @@
 | 디렉토리 | 학습 내용 |
 |---|---|
 | [Advanced_RAG_Engineering](./Advanced_RAG_Engineering/) | RAG 설계부터 검색·답변 품질 평가까지 · [학습계획](./Advanced_RAG_Engineering/학습계획.md) |
-| ↳ [주제별](./Advanced_RAG_Engineering/주제별/) | 온톨로지, 하이브리드 검색, GraphRAG, AutoRAG, Agentic RAG |
-| ↳ [심화실험](./Advanced_RAG_Engineering/심화실험/) | 구버전과 초안이 섞인 문서에서 적용일에 맞는 규정 찾기 |
-| ↳ [01~12주차](./Advanced_RAG_Engineering/주차별프로젝트.md) | 규정 검색부터 Univer 정산표 편집까지 이어지는 프로젝트 · 노트북 60편 |
+| ↳ [01 주제별 개념학습](./Advanced_RAG_Engineering/01_주제별_개념학습/) | [00 기초 실습 코드](./Advanced_RAG_Engineering/01_주제별_개념학습/00_RAG_Foundations/src/)부터 온톨로지, GraphRAG, AutoRAG, Agentic RAG까지 |
+| ↳ [02 주차별 실습개발](./Advanced_RAG_Engineering/02_주차별_실습개발/) | 규정 검색부터 Univer 정산표 편집까지 이어지는 12주 프로젝트 · 노트북 60편 |
+| ↳ [03 심화실험](./Advanced_RAG_Engineering/03_심화실험/) | 구버전과 초안이 섞인 문서에서 적용일에 맞는 규정 찾기 |
 | ↳ [`[학습참고]`](./Advanced_RAG_Engineering/%5B학습참고%5D/) | 실습에 쓰는 원본 저장소 5개의 코드와 예제 분석 |
 
 ## 참고 소스까지 함께 받기

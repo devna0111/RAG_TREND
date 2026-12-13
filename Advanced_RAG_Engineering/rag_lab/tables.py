@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 from datetime import time
 
-from rag_lab import COURSE
+from rag_lab import CONCEPTS
 
 
 @dataclass(frozen=True)
@@ -30,7 +30,7 @@ def lookup_limit(year: int, region: str, boarding: time, *, period="1회") -> Li
     """표에서 연도와 지역에 맞는 셀을 찾는다. 없는 기간·지역·연도는 보류한다."""
     if period != "1회":
         return None
-    path = COURSE / "주제별" / "10_Multimodal_RAG" / "표자료.md"
+    path = CONCEPTS / "10_Multimodal_RAG" / "표자료.md"
     pages = path.read_text(encoding="utf-8").split("## ")[1:]
     for page in pages:
         title = re.match(r"(P\d+) · (\d+)년", page)

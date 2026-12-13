@@ -3,14 +3,16 @@
 from contextlib import redirect_stdout
 from datetime import date
 from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase, skipUnless
 from unittest.mock import patch
 
 from rag_lab import COURSE, graph_search, tuning
 from rag_lab.evaluation import development_cases, precision_at_k, recall_at_k
 from rag_lab.foundations.pipeline import run_pipeline
-from rag_lab.foundations.step_01_load_documents import load_documents
-from rag_lab.foundations.step_02_chunk_documents import chunk_documents
+from rag_lab.foundations.step_01_load_documents import Document, load_documents
+from rag_lab.foundations.step_02_chunk_documents import chunk_document, chunk_documents
 from rag_lab.foundations.step_03_embedding import embed
 from rag_lab.foundations.step_04_vector_search import cosine, vector_search
 from rag_lab.foundations.step_05_reranking import rerank
@@ -33,10 +35,35 @@ class FoundationsTests(TestCase):
             self.assertNotIn(case.question, " ".join(docs.values()))
             self.assertTrue(all(group <= set(docs) for group in case.groups))
 
+    def test_duplicate_or_missing_document_stops_loading(self):
+        documents = load_documents()
+        rows = [f"| {doc_id} | {text} |" for doc_id, text in documents.items()]
+        # 학습계획 원본을 바꾸지 않고 임시 폴더에서 잘못된 표를 재현한다.
+        with TemporaryDirectory() as folder:
+            plan = Path(folder) / "학습계획.md"
+            with patch("rag_lab.foundations.step_01_load_documents.COURSE", plan.parent):
+                for case, data in [("중복", rows + rows[:1]), ("누락", rows[:-1])]:
+                    with self.subTest(case=case):
+                        plan.write_text("\n".join(data), encoding="utf-8")
+                        with self.assertRaises(ValueError):
+                            load_documents()
+
+    def test_versioned_chunks_keep_order_and_source_positions(self):
+        doc = Document(doc_id="D01", version="v2", text="가나다라\n마바사", metadata={"status": "공포"})
+        parts = chunk_document(doc, size=4, overlap=1)
+        self.assertEqual([p.chunk_id for p in parts], ["D01_v2_0000", "D01_v2_0001", "D01_v2_0002"])
+        self.assertEqual([(p.start, p.end) for p in parts], [(0, 4), (3, 7), (6, 8)])
+        for part in parts:
+            self.assertEqual(part.text, doc.text[part.start:part.end])
+        self.assertEqual(parts[0].text + "".join(p.text[1:] for p in parts[1:]), doc.text)
+        first_version = chunk_documents({"D01": doc.text}, size=4, overlap=1)
+        self.assertNotEqual(first_version[0].chunk_id, parts[0].chunk_id)
+
     def test_chunk_bounds_and_no_trailing_duplicate(self):
         docs = {"A": "가나다라마바사", "B": "", "C": "안녕"}
         parts = chunk_documents(docs, size=4, overlap=1)
         self.assertEqual([part.text for part in parts], ["가나다라", "라마바사", "안녕"])
+        self.assertEqual([part.chunk_index for part in parts], [0, 1, 0])
         for part in parts:
             self.assertEqual(part.text, docs[part.doc_id][part.start:part.end])
         for size, overlap in [(4, 4), (5, -1), (0, 0)]:

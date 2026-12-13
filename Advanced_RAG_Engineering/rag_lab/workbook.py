@@ -4,7 +4,7 @@ import json
 from copy import deepcopy
 from dataclasses import dataclass
 
-from rag_lab import COURSE
+from rag_lab import PROJECTS
 from rag_lab.correction import inspect_evidence
 from rag_lab.integrated import run_variant
 
@@ -20,7 +20,7 @@ class Proposal:
 
 def load_workbook() -> dict:
     """실습서 09의 원본 스냅샷을 메모리로 읽는다."""
-    path = COURSE / "09주차_Univer_아키텍처와_문서_모델" / "출장정산.json"
+    path = PROJECTS / "09주차_Univer_아키텍처와_문서_모델" / "출장정산.json"
     return json.loads(path.read_text(encoding="utf-8"))
 
 

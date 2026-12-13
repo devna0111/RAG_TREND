@@ -6,14 +6,13 @@ from pathlib import Path
 import re
 import sys
 
-from rag_lab import COURSE
+from rag_lab import CONCEPTS
 
 
 def find_lessons() -> dict[str, Path]:
     """주제·폴더·파일의 두 자리 순번으로 실습 ID를 만든다. 중복 ID는 거부한다."""
-    root = COURSE / "주제별"
     lessons = {}
-    for folder in sorted(root.glob("[0-9][0-9]_*/실습")):
+    for folder in sorted(CONCEPTS.glob("[0-9][0-9]_*/실습")):
         for path in sorted(folder.rglob("[0-9][0-9]_*.ipynb")):
             parts = path.relative_to(folder).parts
             if not all(re.match(r"^[0-9]{2}_", part) for part in parts):

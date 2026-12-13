@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from rag_lab import COURSE
+from rag_lab import COURSE, PROJECTS
 
 
 @dataclass(frozen=True)
@@ -37,7 +37,7 @@ def development_cases() -> list[Case]:
 
 def final_cases() -> list[Case]:
     """설정 확정 후 명시적으로 요청한 경우에만 실습서 08의 T 표 두 개를 연결한다."""
-    path = COURSE / "08주차_통합_평가와_기술_선정" / "README.md"
+    path = PROJECTS / "08주차_통합_평가와_기술_선정" / "README.md"
     rows = list(_rows(path, "T", 3))
     labels = {key: label for key, label, _ in rows if label.startswith("D") or label == "없음"}
     cases = [_case(key, kind, query, labels[key]) for key, kind, query in rows
