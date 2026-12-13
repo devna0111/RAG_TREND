@@ -8,18 +8,19 @@
 
 ## 17회차 · 화면의 셀을 JSON에서 찾기
 
-**첫 10분** · `학습계획.md`가 있는 폴더에서 아래 PowerShell을 실행한다. 별도 패키지나 API 키가 필요 없다. 예제 파일은 읽기만 한다.
+**첫 10분** · `Advanced_RAG_Engineering`에서 Linux는 `python3`, Windows CMD는 `python`을 실행한다. `>>>`가 보이면 아래 코드를 입력한다. [load_workbook](../rag_lab/workbook.py)이 정산표를 읽는다. 추가 패키지나 API 키는 필요 없다.
 
-```powershell
-$path = './09주차_Univer_아키텍처와_문서_모델/출장정산.json'
-$book = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
-$sheet = $book.sheets.claims
-$cells = $sheet.cellData
-$book.id
-$sheet.name
-$cells.'1'.'0'.v
-$cells.'1'.'3'.v
-$cells.'3'.'3'.f
+```python
+from rag_lab.workbook import load_workbook
+
+book = load_workbook()
+sheet = book["sheets"]["claims"]
+cells = sheet["cellData"]
+print(book["id"])
+print(sheet["name"])
+print(cells["1"]["0"]["v"])
+print(cells["1"]["3"]["v"])
+print(cells["3"]["3"]["f"])
 ```
 
 **확인할 값** · 위에서부터 `travel-demo`, `출장정산`, `C-01`, `48000`, `=SUM(D2:D3)`가 나온다. D4에 계산 결과가 없어도 수식은 읽을 수 있다. 이 입력은 문서를 처음 만들 때 전달하는 `Partial<IWorkbookData>` 형태로, 저장 후에는 기본 설정과 리소스가 추가될 수 있다.
@@ -55,7 +56,18 @@ $cells.'3'.'3'.f
 | 3 | [FWorkbook.getSheetBySheetId, save](../[학습참고]/univer/packages/sheets/src/facade/f-workbook.ts) | ID로 시트를 찾는다. 없는 ID면 `null`을 받는다. `save()`는 리소스 로더를 호출한다. |
 | 4 | [ResourceLoaderService.saveUnit](../[학습참고]/univer/packages/core/src/services/resource-loader/resource-loader.service.ts) | 현재 스냅샷을 복제하고 리소스를 붙여 반환한다. 결과를 파일이나 DB에 보관하는 일은 호출한 앱이 맡는다. |
 
-**설치 없이 할 실습** · 17회차에 읽은 메모리상의 `$sheet.name`을 `'12월 출장정산'`으로 바꾼다. `$book.sheets.claims.id`와 `$book.sheets.claims.cellData.'1'.'0'.v`가 유지되는지 확인한다. `$book | ConvertTo-Json -Depth 20 | ConvertFrom-Json`으로 다시 읽고 같은 항목을 비교한다. 콘솔을 닫으면 변경이 사라진다.
+**시트 이름만 바꿔 보기** · 17회차와 같은 Python 창에서 이름을 바꾸고 JSON 문자열로 저장했다가 다시 읽는다. 새 창을 열었다면 17회차 코드를 먼저 실행한다.
+
+```python
+import json
+
+sheet["name"] = "12월 출장정산"
+restored = json.loads(json.dumps(book, ensure_ascii=False))["sheets"]["claims"]
+print(restored["name"], restored["id"], restored["cellData"]["1"]["0"]["v"])
+print(load_workbook()["sheets"]["claims"]["name"])
+```
+
+첫 줄은 `12월 출장정산 claims C-01`이다. 시트 ID와 건 ID가 그대로인지 확인한다. 두 번째 줄은 원본 파일에서 읽은 `출장정산`이다. `exit()`로 터미널에 돌아간다.
 
 **선택 실습 · 브라우저에서 열기** · 별도 Vite 프로젝트에서 위 시작 예제로 편집기를 만든다. 패키지 버전을 맞추고 [예제 파일](./출장정산.json)을 프로젝트의 `public/출장정산.json`에 복사한다. 시작 예제의 마지막 `univerAPI.createWorkbook({})` 한 줄을 아래 코드로 교체한다. 이후 주차의 브라우저 예제도 이 모듈 안에서 이어서 실행한다.
 

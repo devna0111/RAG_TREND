@@ -1,8 +1,12 @@
 """기초 파이프라인과 검색 실험의 입력·경계·출처를 확인한다."""
 
+from contextlib import redirect_stdout
 from datetime import date
-from unittest import TestCase
+from io import StringIO
+from unittest import TestCase, skipUnless
+from unittest.mock import patch
 
+from rag_lab import COURSE, graph_search, tuning
 from rag_lab.evaluation import development_cases, precision_at_k, recall_at_k
 from rag_lab.foundations.pipeline import run_pipeline
 from rag_lab.foundations.step_01_load_documents import load_documents
@@ -113,3 +117,29 @@ class RetrievalTests(TestCase):
         self.assertIsNone(recall_at_k(["A"], [], 3))
         with self.assertRaises(ValueError):
             recall_at_k(["A"], [set()], 1)
+
+
+class ReferenceCommandTests(TestCase):
+    """참고 저장소를 받은 경우에만 실습서 03과 04의 명령 출력을 확인한다."""
+
+    @skipUnless((COURSE / "[학습참고]" / "AutoRAG" / "legacy").is_dir(), "AutoRAG 미설치")
+    def test_legacy_shows_stages_and_candidate_scores(self):
+        with patch("sys.argv", ["tuning", "--legacy"]), redirect_stdout(StringIO()) as output:
+            tuning.main()
+        text = output.getvalue()
+        self.assertIn("query_expansion\tQueryDecompose\t0.parquet", text)
+        self.assertIn("2.parquet\tHyDE\t1.0\tFalse", text)
+        self.assertNotIn("검색 기준 후보", text)
+
+    @skipUnless((COURSE / "[학습참고]" / "graphrag" / "tests").is_dir(), "GraphRAG 미설치")
+    def test_relation_uses_one_based_numbers_and_links_source_text(self):
+        with patch("sys.argv", ["graph_search", "--relation", "1"]), redirect_stdout(StringIO()) as output:
+            graph_search.main()
+        self.assertIn("청크 0 이름 포함 True", output.getvalue())
+        self.assertIn("Author: Charles Dickens", output.getvalue())
+        self.assertIn("청크 38 이름 포함 False", output.getvalue())
+        with redirect_stdout(StringIO()) as second:
+            graph_search.print_sample_relation(2, full_text=True)
+        self.assertIn("Illustrator: Arthur Rackham", second.getvalue())
+        with self.assertRaises(ValueError):
+            graph_search.print_sample_relation(0, full_text=False)

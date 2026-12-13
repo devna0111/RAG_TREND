@@ -18,23 +18,21 @@
 | 합계의 현재 값 | `sheet.getRange('D4').getValue()` | 계산이 반영되면 숫자 `120000` |
 | 근거를 보여 줄 위치 | `sheet.getRange('E2:G2').activate()` | 브라우저에서 범위를 선택한다. 값을 쓰는 동작과 구분한다. |
 
-**설치 없이 검산하기** · 학습 폴더에서 다음 PowerShell을 실행한다. 두 청구액을 직접 더해 기대값을 만든다. 이 계산만으로는 Univer가 수식을 올바르게 처리했는지 판단할 수 없다.
+**Python으로 검산하기** · `Advanced_RAG_Engineering`에서 Linux는 `python3`, Windows CMD는 `python`을 실행한다. `>>>`가 보이면 아래 코드를 입력하고 마지막에 빈 줄을 한 번 입력한다. 두 청구액을 직접 더해 수식 엔진의 결과와 비교할 기대값을 만든다.
 
-```powershell
-$path = './09주차_Univer_아키텍처와_문서_모델/출장정산.json'
-$book = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
-$cells = $book.sheets.claims.cellData
-$original = $cells.'1'.'3'.v
-foreach ($amount in @($original, 50000, $original)) {
-    $cells.'1'.'3'.v = $amount
-    [pscustomobject]@{
-        D2 = $amount
-        D3 = $cells.'2'.'3'.v
-        Formula = $cells.'3'.'3'.f
-        Expected = $amount + $cells.'2'.'3'.v
-    }
-}
+```python
+from rag_lab.workbook import load_workbook
+
+cells = load_workbook()["sheets"]["claims"]["cellData"]
+original = cells["1"]["3"]["v"]
+other = cells["2"]["3"]["v"]
+print("D2", "D3", "D4 수식", "기대값")
+for amount in (original, 50000, original):
+    cells["1"]["3"]["v"] = amount
+    print(amount, other, cells["3"]["3"]["f"], amount + other)
 ```
+
+기대값이 `120000 → 122000 → 120000`으로 바뀌는지 확인하고 `exit()`로 터미널에 돌아간다. 이 단계에서는 원본 파일을 수정하거나 Univer 엔진을 실행하지 않는다.
 
 **생각해 볼 문제** · D4를 숫자 120000으로 덮어쓴 다음 D2를 50000으로 바꾸면 어떤 검사에서 오류가 드러날까? 최초 합계만 확인하면 통과한다. 수식 문자열을 확인하거나 입력값을 바꿔 다시 계산하면 실패한다.
 
@@ -44,12 +42,26 @@ foreach ($amount in @($original, 50000, $original)) {
 
 **선택 실습 · 실제 수식 엔진** · [공식 Node.js 가이드](https://docs.univer.ai/guides/sheets/getting-started/node)의 공개 플러그인만 사용한다. 아래 예제는 Node.js 22.20.0과 `@univerjs/*` 1.6.3 기준이다. 로컬 `dev` 소스를 빌드하는 단계와 구분한다. 처음에는 npm 패키지를 읽을 수 있는 환경과 비어 있는 실습 폴더가 필요하다.
 
-```powershell
-$lab = './lab/univer'
-New-Item -ItemType Directory -Path $lab -Force | Out-Null
-Copy-Item -LiteralPath './09주차_Univer_아키텍처와_문서_모델/출장정산.json' -Destination $lab
-Copy-Item -LiteralPath './10주차_시트와_셀_수식_계산/check_formula.mjs' -Destination $lab
-npm install --prefix $lab --ignore-scripts --no-audit --no-fund @univerjs/core@1.6.3 @univerjs/engine-render@1.6.3 @univerjs/engine-formula@1.6.3 @univerjs/docs@1.6.3 @univerjs/sheets@1.6.3 @univerjs/sheets-formula@1.6.3 @univerjs/sheets-numfmt@1.6.3
+**Linux 서버에서 준비**
+
+```bash
+mkdir -p lab/univer
+cp "09주차_Univer_아키텍처와_문서_모델/출장정산.json" lab/univer/
+cp "10주차_시트와_셀_수식_계산/check_formula.mjs" lab/univer/
+```
+
+**Windows CMD에서 준비**
+
+```bat
+mkdir lab\univer
+copy "09주차_Univer_아키텍처와_문서_모델\출장정산.json" "lab\univer"
+copy "10주차_시트와_셀_수식_계산\check_formula.mjs" "lab\univer"
+```
+
+**두 환경 공통** · 위에서 내 환경에 맞는 준비 단계만 실행한다. 두 파일이 `lab/univer`에 있는지 확인하고 `Advanced_RAG_Engineering`에서 다음 명령을 한 줄씩 실행한다.
+
+```sh
+npm install --prefix ./lab/univer --ignore-scripts --no-audit --no-fund @univerjs/core@1.6.3 @univerjs/engine-render@1.6.3 @univerjs/engine-formula@1.6.3 @univerjs/docs@1.6.3 @univerjs/sheets@1.6.3 @univerjs/sheets-formula@1.6.3 @univerjs/sheets-numfmt@1.6.3
 node ./lab/univer/check_formula.mjs
 ```
 

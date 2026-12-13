@@ -1,5 +1,6 @@
 """05 · 개발 질문으로 검색 조합을 비교한다. 답변 품질 평가는 분리한다."""
 
+import argparse
 import csv
 from statistics import mean
 
@@ -35,16 +36,49 @@ def choose_method(scores: dict[str, dict[str, float]]) -> str:
     return min(scores, key=priority)
 
 
+def _read_trial_rows(relative_path: str) -> list[dict[str, str]]:
+    example = COURSE / "[학습참고]" / "AutoRAG" / "legacy" / "tests" / "resources"
+    path = example / "result_project" / "0" / relative_path
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
 def read_legacy_summary() -> list[tuple[str, str]]:
     """선택 실습에서 AutoRAG Legacy 예제 CSV의 단계와 채택 모듈을 읽는다."""
-    example = COURSE / "[학습참고]" / "AutoRAG" / "legacy" / "tests" / "resources"
-    path = example / "result_project" / "0" / "summary.csv"
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        return [(row["node_type"], row["best_module_name"]) for row in csv.DictReader(stream)]
+    rows = _read_trial_rows("summary.csv")
+    return [(row["node_type"], row["best_module_name"]) for row in rows]
 
 
-if __name__ == "__main__":
+def print_legacy_trial() -> None:
+    """실습서 03의 단계별 결과와 질의 확장 후보별 점수를 두 표로 출력한다."""
+    stages = _read_trial_rows("summary.csv")
+    candidates = _read_trial_rows("pre_retrieve_node_line/query_expansion/summary.csv")
+    print("단계", "채택 모듈", "파일", sep="\t")
+    for row in stages:
+        print(row["node_type"], row["best_module_name"], row["best_module_filename"], sep="\t")
+    print("\n파일", "후보", "Recall", "채택", sep="\t")
+    for row in candidates:
+        print(row["filename"], row["module_name"], row["query_expansion_retrieval_recall"],
+              row["is_best"], sep="\t")
+
+
+def main() -> None:
+    """기본 실행은 개발 질문을 비교하고 --legacy는 기존 실험 결과만 읽는다."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--legacy", action="store_true", help="AutoRAG Legacy 예제 CSV 읽기")
+    args = parser.parse_args()
+    if args.legacy:
+        try:
+            print_legacy_trial()
+        except FileNotFoundError:
+            parser.error("AutoRAG 예제 CSV를 찾지 못했습니다. 참고 서브모듈을 확인하세요.")
+        return
+
     scores = compare_methods()
     for name, values in scores.items():
         print(name, values, "평균", round(mean(values.values()), 3))
     print("검색 기준 후보", choose_method(scores))
+
+
+if __name__ == "__main__":
+    main()

@@ -20,30 +20,20 @@
 - **A** · 상위 3건만 꺼낸 뒤 조건을 확인한다.
 - **B** · 같은 순위에서 적용 가능한 후보를 남긴 뒤 상위 3건을 꺼낸다.
 
-```powershell
-$policies = Get-Content -LiteralPath './심화실험/개정규정.jsonl' -Encoding UTF8 |
-    ForEach-Object { $_ | ConvertFrom-Json }
-$byId = @{}
-foreach ($policy in $policies) { $byId[$policy.doc_id] = $policy }
-$ranking = 'V04', 'V02', 'V05', 'V01', 'V03', 'V06'
-$candidates = $ranking | ForEach-Object { $byId[$_] }
-foreach ($departure in '2026-06-30', '2026-07-01') {
-    $applies = {
-        $meta = $_.metadata
-        $meta.status -eq '공포' -and
-        $meta.region -in @('국내','공통') -and
-        $meta.valid_from -le $departure -and
-        ($null -eq $meta.valid_until -or $departure -lt $meta.valid_until)
-    }
-    $afterTopK = @($candidates | Select-Object -First 3 | Where-Object $applies)
-    $beforeTopK = @($candidates | Where-Object $applies | Select-Object -First 3)
-    [pscustomobject]@{
-        Departure = $departure
-        A = ($afterTopK.doc_id -join ',')
-        B = ($beforeTopK.doc_id -join ',')
-    }
-}
+`Advanced_RAG_Engineering`에서 Linux는 `python3`, Windows CMD는 `python`을 실행한다. `>>>`가 보이면 아래 코드를 입력하고 마지막에 빈 줄을 한 번 입력한다. [filter_versions](../rag_lab/knowledge_graph.py)가 개정 규정 파일에서 공포 상태, 적용 지역, 출발일을 검사한다.
+
+```python
+from datetime import date
+from rag_lab.knowledge_graph import filter_versions
+
+ranking = ["V04", "V02", "V05", "V01", "V03", "V06"]
+for departure in (date(2026, 6, 30), date(2026, 7, 1)):
+    after_top_k = filter_versions(ranking[:3], departure, "국내")
+    before_top_k = filter_versions(ranking, departure, "국내")[:3]
+    print(departure, "A", after_top_k, "B", before_top_k)
 ```
+
+`exit()`로 터미널에 돌아간다. [02 따라쓰기 노트북](../주제별/02_Knowledge_Graph/따라쓰기.ipynb)에서도 같은 실험을 진행할 수 있다.
 
 <details>
 <summary>예상 출력과 해석</summary>

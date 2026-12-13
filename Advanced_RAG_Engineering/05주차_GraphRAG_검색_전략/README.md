@@ -27,17 +27,22 @@
 
 [시작 안내](../[학습참고]/graphrag/docs/get_started.md)와 [버전 요구사항](../[학습참고]/graphrag/packages/graphrag/pyproject.toml)을 확인한다. 아래는 GraphRAG CLI가 설치된 별도 가상환경에서 실행하는 예다. 인덱싱과 질의에는 모델 호출 비용이 발생할 수 있다.
 
-1. 루트 폴더에서 `graphrag init --root .\lab\graph-v1`을 한 번 실행한다. 기존 실험이 있으면 새 이름을 사용한다. `--force`는 기존 설정과 프롬프트를 덮어쓸 수 있다.
+1. `Advanced_RAG_Engineering`에서 `graphrag init --root lab/graph-v1`을 한 번 실행한다. 기존 실험이 있으면 새 이름을 사용한다. `--force`는 기존 설정과 프롬프트를 덮어쓸 수 있다.
 2. `lab/graph-v1/input/`에 `D01.txt`부터 `D06.txt`까지 UTF-8로 저장한다. 각 파일에는 공통 표의 해당 원문만 넣고 파일명과 ID의 대응을 유지한다.
 3. [설정 템플릿](../[학습참고]/graphrag/packages/graphrag/graphrag/config/init_content.py)을 보며 `settings.yaml`의 `completion_models`와 `embedding_models`에 정한 모델, 공급자, 연결 경로를 확인한다. 키 원문은 실험 기록에 남기지 않는다.
 4. [Basic 설정](../[학습참고]/graphrag/packages/graphrag/graphrag/config/models/basic_search_config.py)의 `basic_search.k`는 이 소스에서 기본 10이다. 여섯 청크가 모두 들어가는 상황을 피하려면 Q01~Q03을 실험할 때 기존 `basic_search` 아래에 `k: 3`을 둔다. Q04의 청크 비교에서는 5를 사용하고 기록한다.
-5. `graphrag index --root .\lab\graph-v1 --dry-run`으로 설정을 검사한다. 이 단계에서는 인덱스가 만들어지지 않는다. 실제 연결과 추출 품질은 아래 명령으로 따로 확인한다.
+5. `graphrag index --root lab/graph-v1 --dry-run`으로 설정을 검사한다. 이 단계에서는 인덱스가 만들어지지 않는다. 검사를 통과하면 아래 두 명령 중 환경에 맞는 하나를 실행한다. `&&` 뒤의 파일 목록은 인덱싱이 성공한 경우에만 표시된다.
 
-```powershell
-$project = '.\lab\graph-v1'
-graphrag index --root $project
-if ($LASTEXITCODE -ne 0) { throw '인덱싱에 실패했습니다. 마지막 실패 단계를 확인하세요.' }
-Get-ChildItem -LiteralPath "$project\output" | Select-Object Name, Length
+**Linux 서버**
+
+```bash
+graphrag index --root lab/graph-v1 && ls -l lab/graph-v1/output
+```
+
+**Windows CMD**
+
+```bat
+graphrag index --root lab/graph-v1 && dir "lab\graph-v1\output"
 ```
 
 **질의 전에 확인할 것** · 원문, 청크, 개체, 관계, 커뮤니티, 보고서 테이블이 생성됐는지 본다. 파일이 있어도 필요한 행이 비어 있을 수 있다. Q02의 서류와 승인자 관계를 한 건 직접 확인한다. 개체·관계가 전혀 추출되지 않으면 [6주차](../06주차_업무_온톨로지_적용/README.md)의 원인 진단부터 진행한다.
@@ -51,14 +56,11 @@ Get-ChildItem -LiteralPath "$project\output" | Select-Object Name, Length
 3. **Q03 · Local과 DRIFT** — 추가 질문이 새 근거를 찾았는지, 같은 설명을 반복하는 데 호출을 사용했는지 구분한다.
 4. **Q05 · 답변 보류** — 관련 청크가 있어도 택시비 한도가 그 안에 있는지 확인한다. 숫자 7을 한도와 연결하면 D03을 잘못 사용한 것이다.
 
-```powershell
-$project = '.\lab\graph-v1'
-$question = '국내 출장 영수증을 잃어버렸다. 필요 서류와 승인자는?'
-foreach ($method in @('basic', 'local')) {
-    Write-Output $method
-    graphrag query $question --root $project --method $method
-    if ($LASTEXITCODE -ne 0) { throw "$method 검색 실패" }
-}
+**Linux 서버와 Windows CMD 공통** · 아래 명령은 한 줄씩 실행한다. Basic 검색이 실패하면 오류를 먼저 확인하고, 성공하면 같은 질문으로 Local 검색을 실행한다.
+
+```sh
+graphrag query "국내 출장 영수증을 잃어버렸다. 필요 서류와 승인자는?" --root lab/graph-v1 --method basic
+graphrag query "국내 출장 영수증을 잃어버렸다. 필요 서류와 승인자는?" --root lab/graph-v1 --method local
 ```
 
 ### 결과의 근거까지 확인하기

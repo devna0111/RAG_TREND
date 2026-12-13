@@ -6,7 +6,7 @@
 
 이번 주에 읽을 코드는 [AutoRAG의 Python 버전](../[학습참고]/AutoRAG/legacy/README.md)이다. `[학습참고]/AutoRAG/src`의 에이전트는 7주차에 다룬다. 2주차에서 만든 정답표를 고정하고, 검색 방법을 바꿨을 때 어느 단계에서 순위가 변하는지 살펴본다.
 
-**준비** · 예제 결과를 읽을 때는 PowerShell, 순위 계산에는 Python만 있으면 된다. 실제 파이프라인 실행은 [설치 안내](../[학습참고]/AutoRAG/legacy/docs/source/install.md)를 따라 별도 Python 3.11 환경에서 진행한다.
+**준비** · [참고 소스](../../README.md#참고-소스까지-함께-받기)를 받아 둔다. 예제 결과 읽기와 순위 계산에는 Python 표준 라이브러리만 사용한다. 실제 파이프라인 실행은 [설치 안내](../[학습참고]/AutoRAG/legacy/docs/source/install.md)를 따라 별도 Python 3.11 환경에서 진행한다.
 
 ## 05회차 · 설정 파일 한 줄이 결과표 한 행이 되기까지
 
@@ -34,14 +34,18 @@
 
 ### 실습 1 · 이미 완료된 실험 읽기
 
-다음은 저장소에 포함된 **별도 실험**이다. 루트 폴더의 PowerShell에서 실행한다.
+`Advanced_RAG_Engineering`에서 아래 명령 중 하나를 실행한다. [print_legacy_trial](../rag_lab/tuning.py)이 저장소에 포함된 별도 실험의 [단계별 결과](../[학습참고]/AutoRAG/legacy/tests/resources/result_project/0/summary.csv)와 질의 확장 후보를 읽는다.
 
-```powershell
-$trial = '.\[학습참고]\AutoRAG\legacy\tests\resources\result_project\0'
-Import-Csv -LiteralPath "$trial\summary.csv" |
-    Format-Table node_type, best_module_name, best_module_filename -AutoSize
-Import-Csv -LiteralPath "$trial\pre_retrieve_node_line\query_expansion\summary.csv" |
-    Format-Table filename, module_name, query_expansion_retrieval_recall, is_best -AutoSize
+**Linux 서버**
+
+```bash
+python3 -m rag_lab.tuning --legacy
+```
+
+**Windows CMD**
+
+```bat
+python -m rag_lab.tuning --legacy
 ```
 
 첫 표에서 단계별로 선택한 모듈을 확인한다. 두 번째 표에서는 세 후보 모두 Recall이 1.0이다. [상세 CSV](../[학습참고]/AutoRAG/legacy/tests/resources/result_project/0/pre_retrieve_node_line/query_expansion/summary.csv)에서 Precision과 F1도 비교해 보자. 점수가 모두 같다면 `each_average.index(max(each_average))`가 어느 후보를 고를까? 이 예에서 `is_best=True`만 보고 첫 후보가 더 정확하다고 말할 수 있을까?
