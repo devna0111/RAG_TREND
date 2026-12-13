@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { pathToFileURL } from 'node:url'
 
 import { LocaleType, Univer } from '@univerjs/core'
 import { FUniver } from '@univerjs/core/facade'
@@ -16,7 +17,7 @@ import '@univerjs/sheets-formula/facade'
 import '@univerjs/sheets-numfmt/facade'
 
 /** 브라우저 없이 시트와 수식을 다룰 수 있도록 공개 플러그인을 등록한다. */
-function createSpreadsheetEngine() {
+export function createSpreadsheetEngine() {
   const univer = new Univer({
     locale: LocaleType.EN_US,
     locales: { [LocaleType.EN_US]: sheetsEnUS },
@@ -31,7 +32,7 @@ function createSpreadsheetEngine() {
 }
 
 /** 계산 반영을 기다린 뒤 수식 원문과 계산값을 모두 확인한다. 불일치하거나 시간이 초과되면 중단한다. */
-async function verifyTotal(univerAPI, sheet, expectedTotal) {
+export async function verifyTotal(univerAPI, sheet, expectedTotal) {
   await univerAPI.getFormula().onCalculationResultApplied(10000)
   const total = sheet.getRange('D4')
   const formula = total.getFormula()
@@ -71,4 +72,9 @@ async function checkClaimFormula() {
   }
 }
 
-await checkClaimFormula()
+export { FUniver }
+
+// 12주차에서 엔진을 가져올 때 10주차 실험까지 자동 실행하지 않는다.
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  await checkClaimFormula()
+}

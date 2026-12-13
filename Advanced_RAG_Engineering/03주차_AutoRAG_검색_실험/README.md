@@ -2,6 +2,48 @@
 
 ← [2주차](../02주차_RAG_평가_데이터와_지표/README.md)　·　[전체 학습계획](../학습계획.md)　·　[공통 원문과 질문](../학습계획.md#공통-실습-자료)　·　[4주차](../04주차_GraphRAG_인덱싱/README.md) →
 
+## 누적 프로젝트 · 네 검색 방식에서 기준 검색기 고르기
+
+[프로젝트 실행 안내](../주차별프로젝트.md)　·　[실행 코드](./src/pipeline.py)　·　[저장 예시](./결과예시/week03.json)
+
+[1주차 원문](../01주차_온톨로지와_지식그래프/결과예시/week01.json)만 검색 대상으로 두고 [2주차 문항](../02주차_RAG_평가_데이터와_지표/결과예시/week02.json)의 질문, 필수 근거 묶음, K를 고정한다. 아래 로컬 실험은 표준 라이브러리로 동작한다. 참고 서브모듈이 있으면 마지막 노트북에서 별도로 저장된 AutoRAG Legacy 시행도 읽는다.
+
+`Advanced_RAG_Engineering` 폴더에서 운영체제에 맞는 명령을 실행한다.
+
+**Linux Bash**
+
+```bash
+python3 -m rag_lab.weekly --through 03
+```
+
+**Windows CMD**
+
+```bat
+python -m rag_lab.weekly --through 03
+```
+
+### 기준 검색기와 누락 근거 읽기
+
+1. [`run(history)`](./src/pipeline.py)은 질문만 [`retrieve()`](../rag_lab/hybrid.py)에 전달한다. BM25, 두 글자 빈도 벡터, RRF, RRF 후 단어 일치 재순위화의 후보를 최대 다섯 개씩 `data.rankings`에 남긴다.
+2. `score_ranking()`은 K 이내에서 지표를 계산한다. `data.scores.vector.Q02.below_k`에서 D02는 5위라 상위 3개에 들지 못했다. `data.scores.vector.Q04.absent`의 D05와 D06은 후보에 없어 순서만 바꿔서는 찾을 수 없다.
+3. [`choose_method()`](../rag_lab/tuning.py)는 Q01~Q04의 문항별 재현율을 평균한다. 저장 예시에서 BM25는 0.5583, 나머지 세 방식은 0.6917이다. 동점이면 검색 채널이 적은 방식, 재정렬을 생략한 방식, 이름순으로 고른다. 4주차에는 `data.baseline`의 `vector`와 후보 순위가 넘어간다.
+
+이 결과는 규정 여섯 건으로 실행한 로컬 검색의 개발 점수다. Q05의 답변 보류 여부와 실제 모델의 품질·지연은 측정하지 않았다. 아래 실습서의 Legacy 설치와 실행은 별도 선택 실습이다.
+
+### 직접 따라 쓰는 노트북
+
+| 순서 | 실험하고 확인할 내용 |
+|---|---|
+| [01 · BM25](./notebooks/01_bm25_terms.ipynb) | 토큰별 점수를 계산하고 길이 보정과 후속 질의의 효과를 구분한다. |
+| [02 · 문자 벡터](./notebooks/02_character_vectors.ipynb) | 내적을 항별로 구해 의미 있는 글자와 문장 부호의 영향까지 확인한다. |
+| [03 · RRF](./notebooks/03_rank_fusion.ipynb) | 동점, 채널 순서, 중복 제거, 결합 상수와 후보 수를 바꿔 본다. |
+| [04 · 재순위화](./notebooks/04_reranking.ipynb) | 순위 밖으로 밀린 근거와 후보 누락을 나누고 같은 후보로 가능한 상한을 구한다. |
+| [05 · 기준 선정](./notebooks/05_select_baseline.ipynb) | 모의 설정, 참고 CSV, 로컬 점수의 출처를 구별하고 동점과 불완전한 실험을 처리한다. |
+
+검색 방식별 확장은 [하이브리드 검색 실습](../주제별/03_Hybrid_RAG/실습/README.md), 시행 관리와 재현은 [AutoRAG 실습](../주제별/05_AutoRAG/실습/README.md)에서 이어진다.
+
+## AutoRAG Legacy 참고 코드 읽기
+
 > **서류와 승인자를 각각 찾아낸 두 검색기의 결과를 어떻게 합칠까?**
 
 이번 주에 읽을 코드는 [AutoRAG의 Python 버전](../[학습참고]/AutoRAG/legacy/README.md)이다. `[학습참고]/AutoRAG/src`의 에이전트는 7주차에 다룬다. 2주차에서 만든 정답표를 고정하고, 검색 방법을 바꿨을 때 어느 단계에서 순위가 변하는지 살펴본다.

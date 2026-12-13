@@ -2,6 +2,38 @@
 
 ← [4주차](../04주차_GraphRAG_인덱싱/README.md)　·　[전체 학습계획](../학습계획.md)　·　[공통 원문과 질문](../학습계획.md#공통-실습-자료)　·　[6주차](../06주차_업무_온톨로지_적용/README.md) →
 
+## 누적 프로젝트 · 질문과 인덱스를 고정하고 네 경로 비교하기
+
+[실행 코드의 `run(history)`](./src/pipeline.py)는 2주차 질문과 4주차 인덱스를 받아 방식별로 검색한다. `search_graph(question, index, method)`는 원문 ID 순위를 반환한다. 개체나 보고서 선택 과정까지 보고 싶다면 같은 인수로 `search_context`를 호출한다. 필수 근거와 K는 검색 후 채점에만 쓴다.
+
+| 교육용 방식 | 검색 과정 | 기본 자료에서 확인할 차이 |
+|---|---|---|
+| `basic` | 원문 조각을 문자 두 글자 벡터로 채점한다. | Q02에서 승인 근거 D02가 5위로 밀린다. |
+| `local` | 유사한 출발 개체 두 개에서 각각 두 단계까지 관계를 따라간다. | Q03은 D04, D05, D06을 순서대로 회수한다. |
+| `global` | 질문에 관계명을 더해 BM25로 보고서를 고르고 이어진 원문을 모은다. | Q04에서 Local이 놓친 공통 지급 규정 D06까지 찾는다. |
+| `drift` | 관련 보고서에 있는 업무 대상을 골라 최대 세 번 Local을 호출한다. | Q03에서 해외 분실 절차와 지급 업무를 따로 탐색한다. |
+
+네 방식 모두 Python으로 검색 과정을 재현한다. 공식 GraphRAG 인덱싱이나 모델의 답변 생성은 실행하지 않는다. 측정값은 이 개발 자료의 근거 회수율이다. `data.results.Q03.local`에서 출발점, 관계 ID, 원문 순위와 `top_k`를 비교하고 `data.recovered_groups`에서 3주차에 빠진 근거를 어떤 방식이 찾았는지 확인한다. 6주차에서는 Local의 상위 K에 남은 관계를 검증한다.
+
+**실행** · `Advanced_RAG_Engineering` 폴더에서 실행한다. [프로젝트 실행 안내](../주차별프로젝트.md) · [저장 예시](./결과예시/week05.json)
+
+| 환경 | 명령 |
+|---|---|
+| Linux Bash | `python3 -m rag_lab.weekly --through 05` |
+| Windows CMD | `python -m rag_lab.weekly --through 05` |
+
+| 실습 노트북 | 직접 확인할 질문 |
+|---|---|
+| [01 · Basic 순위](./notebooks/01_basic_ranking.ipynb) | 질문과 겹치는 두 글자가 달라지면 원문 순위가 어떻게 바뀔까? |
+| [02 · Local 탐색](./notebooks/02_local_hops.ipynb) | 더 깊이 따라가는 것과 출발 개체를 추가하는 것은 언제 다르게 작동할까? |
+| [03 · Global 보고서](./notebooks/03_global_reports.ipynb) | 지급 조건이 요약에서 지워져도 원문 재현율은 그대로일 수 있을까? |
+| [04 · DRIFT 예산](./notebooks/04_drift_budget.ipynb) | 후속 질문이 없을 때와 예산을 모두 썼을 때를 어떻게 구별할까? |
+| [05 · 네 방식 비교](./notebooks/05_retrieval_comparison.ipynb) | K를 줄이거나 누락 기록을 지우면 어떤 결과가 달라질까? |
+
+[Basic·Local·Global 비교](../주제별/04_GraphRAG/실습/03_Basic_Local_Global_비교.ipynb) · [DRIFT 후속 질의와 예산](../주제별/04_GraphRAG/실습/05_DRIFT_후속_질의와_예산.ipynb)
+
+## 참고 소스로 검색 방식 확인하기
+
 > **Q02의 승인자가 빠졌다. 원문 검색이 놓쳤는지, 그래프에 승인 관계가 없는지, 모델이 답변에서 생략했는지 어떻게 구분할까?**
 
 이번 주에는 **같은 인덱스로 검색 방식만 바꾼다.** 답변을 비교하기 전에 각 방식이 모델에 어떤 자료를 전달했는지 확인한다.

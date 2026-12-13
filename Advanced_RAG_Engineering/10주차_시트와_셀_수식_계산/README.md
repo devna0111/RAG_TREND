@@ -1,5 +1,23 @@
 # 10주차 · 시트와 셀, 수식 계산
 
+## 누적 프로젝트 · 금액을 바꿔 검산하고 원래 표로 되돌리기
+
+[실행 코드](./src/pipeline.py)의 `run(history)`는 9주차 정산표와 요청을 받아 Q02의 건 ID로 청구액을 찾는다. `rehearse_amount_change`는 사본에서 그 금액을 2,000원 늘렸다가 복원한다. `check_total`은 매번 D4의 수식을 확인하고 D2와 D3의 정수 금액을 직접 더한다. 수식이 사라지거나 기존 계산값이 기대값과 다르면 중단한다.
+
+과정 폴더 `Advanced_RAG_Engineering`에서 Linux Bash는 `python3 -m rag_lab.weekly --through 10`, Windows CMD는 `python -m rag_lab.weekly --through 10`으로 실행한다. [저장 예시](./결과예시/week10.json)의 `data.formula_trials`에서 **120,000원 → 122,000원 → 120,000원**을 확인한다. 이 수치는 Python 검산값이다. 실제 엔진 실행은 아래 20회차에서 별도로 다룬다.
+
+11주차에 전달하는 `data.workbook`은 원래 금액으로 복원한 사본이다. `data.targets`는 각 범위의 값 배열과 이미 존재하는 셀 주소를 담는다. Q05의 D2는 조회한 주소이고 쓰기 권한은 이후에 판정한다.
+
+| 순서 | 직접 해 볼 일 |
+|---|---|
+| [01 · A1 좌표 변환](./notebooks/01_a1_coordinates.ipynb) | AA열의 번호를 계산하고 경계 밖 주소를 구별한다. |
+| [02 · 범위와 값 배열](./notebooks/02_range_values.ipynb) | A2:D3을 읽고 값이 없는 중간 칸도 제자리에 둔다. |
+| [03 · 수식과 계산값](./notebooks/03_formula_and_cache.ipynb) | 합계가 같아도 수식이 사라지거나 입력 금액이 바뀐 경우를 잡는다. |
+| [04 · 변경과 복원](./notebooks/04_restore_amount.ipynb) | 얕은 복사로 원본이 달라지는 실수를 재현하고 해외 건도 검산한다. |
+| [05 · 편집 대상 조회](./notebooks/05_target_inspection.ipynb) | E~G열의 수식과 서식을 확인하고 정렬 후 범위를 다시 찾는다. |
+
+[프로젝트 실행 안내](../주차별프로젝트.md)　·　[표 근거로 답하는 주제별 실습](../주제별/10_Multimodal_RAG/실습/05_table_answers.ipynb)　·　[실제 엔진에서 재검증](../주차별프로젝트.md#univer-엔진으로-재검증)
+
 ← [9주차](../09주차_Univer_아키텍처와_문서_모델/README.md)　·　[전체 학습계획](../학습계획.md)　·　[공통 원문과 질문](../학습계획.md#공통-실습-자료)　·　[11주차](../11주차_AI_에이전트와_문서_편집/README.md) →
 
 > **정산표에 120,000원이 보인다. 숫자만 복사해도 같은 문서라고 볼 수 있을까?**

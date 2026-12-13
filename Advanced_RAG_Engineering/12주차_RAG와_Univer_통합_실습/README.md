@@ -1,5 +1,30 @@
 # 12주차 · RAG와 Univer 통합 실습
 
+## 누적 프로젝트 · 승인한 사본을 다시 열어 검증하기
+
+[실행 코드](./src/pipeline.py)의 `run(history)`는 11주차에서 검토를 기다리던 국내·해외 제안을 한 묶음으로 모의 승인한다. [승인 확인](./src/step_01_check_approval.py)에서 제안 ID, 권한, 건 위치와 앱 버전을 대조한다. [사본 적용과 재검증](./src/step_02_apply_and_reopen.py)에서는 변경한 사본을 JSON 문자열로 만들고 다시 읽는다. 검토한 셀의 값, 나머지 문서 전체, D4 수식과 두 금액을 검사한 뒤 사본과 완료 기록을 함께 돌려준다.
+
+과정 폴더 `Advanced_RAG_Engineering`에서 Linux Bash는 `python3 -m rag_lab.weekly --through 12`, Windows CMD는 `python -m rag_lab.weekly --through 12`로 실행한다. [저장 예시](./결과예시/week12.json)의 `data.workbook`에서 **E2:G3 여섯 칸**을 확인한다. `data.scenarios`는 각 사례를 초기 상태에서 따로 시작한다. 중복 전송만 첫 반영 결과를 이어받는다.
+
+| 확인할 기록 | 기대 동작 |
+|---|---|
+| `domestic`, `overseas` | 승인한 한 행의 세 칸만 바뀐다. 해외 행의 G3에는 D04,D05가 들어간다. |
+| `missing_approver`, `unsupported_limit` | 확인된 답변만 유지한다. 수정은 0칸이다. |
+| `row_moved`, `rejected`, `payer_as_approver` | 이전 주소, 거절한 제안, 지급 담당을 승인자에 쓴 제안을 모두 중단한다. |
+| `duplicate` | 완료 기록과 현재 사본이 같으면 새 버전과 수정이 생기지 않는다. |
+
+| 순서 | 직접 해 볼 일 |
+|---|---|
+| [01 · 모의 승인](./notebooks/01_approval_decisions.ipynb) | 조회, 단건 승인, 묶음 거절을 비교한다. |
+| [02 · 검토 중 충돌](./notebooks/02_review_conflicts.ipynb) | 행이 이동한 건을 ID로 다시 찾고 이전 제안의 적용을 멈춘다. |
+| [03 · JSON 왕복](./notebooks/03_json_roundtrip.ipynb) | 허용한 범위, 수식과 문서 속성을 대조해 부분 손실을 찾는다. |
+| [04 · 재시도](./notebooks/04_idempotent_retries.ipynb) | 응답이 끊긴 뒤 완료 기록과 사본이 다르면 재적용을 보류한다. |
+| [05 · 통합 채점](./notebooks/05_integration_audit.ipynb) | 변경 칸 수가 같아도 주소가 틀린 사례를 걸러 낸다. |
+
+기본 실습은 Python 메모리에서 수행한다. 실제 사용자 인증, 동시 편집, 서버 저장과 엑셀 파일 왕복은 확인 범위에 포함되지 않는다.
+
+[프로젝트 실행 안내](../주차별프로젝트.md)　·　[통합 회귀 검사 실습](../주제별/12_Integrated_RAG/실습/05_service_regression.ipynb)　·　[실제 엔진에서 재검증](../주차별프로젝트.md#univer-엔진으로-재검증)
+
 ← [11주차](../11주차_AI_에이전트와_문서_편집/README.md)　·　[전체 학습계획](../학습계획.md)　·　[공통 원문과 질문](../학습계획.md#공통-실습-자료)
 
 > **국내 출장 규정을 정확히 찾았는데 해외 출장 행을 수정했다. 이 실행을 성공으로 처리해도 될까?**

@@ -4,6 +4,22 @@
 
 > **검색 결과가 비어 있다. 문서에 근거가 없었을까, 검색하지 못한 곳이 있었을까?**
 
+## 누적 프로젝트
+
+6주차 [검증 결과](../06주차_업무_온톨로지_적용/결과예시/week06.json)의 `validated`만 답변에 사용한다. [파이프라인](./src/pipeline.py)의 `answer`가 3주차 일반 검색과 5주차 그래프 검색 중 도구를 고른다. [공통 에이전트](../rag_lab/agent.py)는 부족한 근거를 확인하고 정해진 횟수 안에서 멈춘다. [7주차 예시](./결과예시/week07.json)에서 `data.trials.Q02.C`를 열어 첫 검색어와 두 번째 검색어를 비교한다.
+
+| 순서 | 노트북 | 관찰할 값 |
+|---|---|---|
+| 1 | [질문에서 도구 선택](./notebooks/01_search_plan.ipynb) | 질문에 ‘비교’를 추가하면 바뀌는 경로와 호출 상한 |
+| 2 | [중복 검색과 근거 번호](./notebooks/02_evidence_ledger.ipynb) | 한 원문이 두 라운드에서 등장해도 유지되는 번호 |
+| 3 | [빠진 관계로 재검색](./notebooks/03_repair_query.ipynb) | 첫 결과에서 서류를 지우면 바뀌는 다음 검색어 |
+| 4 | [실패와 보류](./notebooks/04_failures.ipynb) | 빈 응답, 첫 호출 실패, 두 번째 호출 실패, 반복, 복구 |
+| 5 | [주장과 인용 대조](./notebooks/05_citation_audit.ipynb) | 승인자와 지급 담당이 뒤바뀐 주장 |
+
+과정 폴더에서 Linux는 `python3 -m rag_lab.weekly --through 07`, Windows CMD는 `python -m rag_lab.weekly --through 07`을 실행한다. [프로젝트 실행 안내](../주차별프로젝트.md)에서 한 주만 실행하는 법을 확인한다. [Corrective RAG](../주제별/07_Corrective_RAG/실습/README.md)와 [Agentic RAG](../주제별/09_Agentic_RAG/실습/README.md)에서 개별 동작을 더 연습할 수 있다.
+
+## 참고 소스에서 동작 확인하기
+
 이번 주에는 [AutoRAG 2.x](../[학습참고]/AutoRAG/README.md)의 TypeScript 소스를 읽는다. 검색 도구가 반환한 결과와 에이전트가 다음에 할 일을 구분한다. 특히 검색 실패를 ‘규정이 없다’고 해석하는 오류와, 실제 출처를 붙였지만 내용이 틀린 답변을 다룬다.
 
 **준비** · 소스와 테스트를 읽고 아래 모의 대화를 따라가는 데는 설치가 필요 없다. 전체 에이전트를 실행할 때는 [개발 환경](../[학습참고]/AutoRAG/docs/contributing/development.md)과 [격리 실행 안내](../[학습참고]/AutoRAG/docs/contributing/manual-qa.md)를 따른다. `AUTORAG_HOME`과 `AUTORAG_CONFIG`를 실습 전용 경로로 분리하고 검색 범위는 가상 문서로 한정한다.

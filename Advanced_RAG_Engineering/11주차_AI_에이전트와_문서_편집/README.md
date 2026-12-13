@@ -1,5 +1,24 @@
 # 11주차 · AI 에이전트와 문서 편집
 
+## 누적 프로젝트 · 두 건의 변경안을 만들고 한 건은 보류하기
+
+[실행 코드](./src/pipeline.py)의 `run(history)`는 10주차의 복원된 정산표와 대상 범위를 읽는다. `review_request`가 각 요청을 두 단계로 확인한다.
+
+1. [근거 검증](./src/step_01_check_evidence.py)에서 9주차의 인용과 8주차 답변을 대조하고 검증된 관계를 따라 제출서류와 승인자를 찾는다. 해외 건의 지급 담당은 조건을 포함해 답변에만 남긴다.
+2. [변경 범위 검토](./src/step_02_review_target.py)에서 실습 앱이 준 편집 권한, 고유한 건 ID, 분실 상태, E~G열의 빈칸과 검산 결과를 확인한다. 실패한 조건은 보류 사유로 반환한다.
+
+과정 폴더 `Advanced_RAG_Engineering`에서 Linux Bash는 `python3 -m rag_lab.weekly --through 11`, Windows CMD는 `python -m rag_lab.weekly --through 11`로 실행한다. [저장 예시](./결과예시/week11.json)의 `data.proposals`에 Q02와 Q03의 미승인 제안이 있다. `data.holds.Q05`에는 한도 근거 부족과 보호 열 요청이 함께 기록된다. 12주차의 검토를 기다리는 동안 **정산표는 바뀌지 않는다.**
+
+| 순서 | 직접 해 볼 일 |
+|---|---|
+| [01 · 요청과 권한](./notebooks/01_intent_and_scope.ipynb) | 같은 질문에서 조회와 편집의 결과를 비교한다. |
+| [02 · 승인자 경로](./notebooks/02_evidence_path.ipynb) | 서류 별칭을 제거하거나 승인자를 두 명으로 늘려 본다. |
+| [03 · 역할별 근거](./notebooks/03_roles_and_sources.ipynb) | Q03의 인용 세 개 중 G3에 들어갈 두 개를 고른다. |
+| [04 · 중단 조건](./notebooks/04_edit_guards.ipynb) | 서식 추가, 잘못된 범위, 중복 건 ID에서 제안을 보류한다. |
+| [05 · 변경 전후표](./notebooks/05_proposal_review.ipynb) | 검토용 표를 만들고 제안의 값·근거가 바뀌면 식별자도 달라지는지 확인한다. |
+
+[프로젝트 실행 안내](../주차별프로젝트.md)　·　[주장별 인용 검토](../주제별/08_Self_RAG/실습/05_답변_후보와_인용_검토.ipynb)　·　[에이전트 실행 기록](../주제별/09_Agentic_RAG/실습/05_agent_trace.ipynb)
+
 ← [10주차](../10주차_시트와_셀_수식_계산/README.md)　·　[전체 학습계획](../학습계획.md)　·　[공통 원문과 질문](../학습계획.md#공통-실습-자료)　·　[12주차](../12주차_RAG와_Univer_통합_실습/README.md) →
 
 > **“C-01의 승인자는 누구야?”와 “C-01의 승인자 칸을 채워 줘”에 같은 도구를 써도 될까?**

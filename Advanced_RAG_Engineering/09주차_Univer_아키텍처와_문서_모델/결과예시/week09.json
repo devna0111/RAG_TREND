@@ -1,0 +1,187 @@
+{
+  "week": 9,
+  "previous_sha256": "8c366776c878679e2a27f668b1e24f48b36de9373b8d53be8f9b4faec62e9df0",
+  "data": {
+    "selected": "B",
+    "workbook": {
+      "id": "travel-demo",
+      "name": "출장비 실습",
+      "sheetOrder": [
+        "claims"
+      ],
+      "sheets": {
+        "claims": {
+          "id": "claims",
+          "name": "출장정산",
+          "rowCount": 20,
+          "columnCount": 10,
+          "cellData": {
+            "0": {
+              "0": {
+                "v": "건 ID"
+              },
+              "1": {
+                "v": "출장 구분"
+              },
+              "2": {
+                "v": "영수증"
+              },
+              "3": {
+                "v": "청구액(원)"
+              },
+              "4": {
+                "v": "제출서류"
+              },
+              "5": {
+                "v": "승인자"
+              },
+              "6": {
+                "v": "근거 ID"
+              }
+            },
+            "1": {
+              "0": {
+                "v": "C-01"
+              },
+              "1": {
+                "v": "국내"
+              },
+              "2": {
+                "v": "분실"
+              },
+              "3": {
+                "v": 48000
+              }
+            },
+            "2": {
+              "0": {
+                "v": "C-02"
+              },
+              "1": {
+                "v": "해외"
+              },
+              "2": {
+                "v": "분실"
+              },
+              "3": {
+                "v": 72000
+              }
+            },
+            "3": {
+              "0": {
+                "v": "합계"
+              },
+              "3": {
+                "f": "=SUM(D2:D3)"
+              }
+            }
+          }
+        }
+      }
+    },
+    "requests": {
+      "Q02": {
+        "claim": {
+          "claim_id": "C-01",
+          "row": 2,
+          "region": "국내",
+          "receipt": "분실",
+          "amount_won": 48000
+        },
+        "columns": "EFG",
+        "status": "answered",
+        "citations": [
+          {
+            "doc_id": "D01",
+            "text": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다."
+          },
+          {
+            "doc_id": "D02",
+            "text": "분실확인서는 소속 부서장이 승인한다."
+          }
+        ],
+        "facts": [
+          {
+            "subject": "국내 영수증 분실",
+            "relation": "제출 필요",
+            "value": "분실확인서",
+            "doc_id": "D01",
+            "condition": ""
+          },
+          {
+            "subject": "분실확인서",
+            "relation": "승인자",
+            "value": "소속 부서장",
+            "doc_id": "D02",
+            "condition": ""
+          }
+        ],
+        "issues": []
+      },
+      "Q03": {
+        "claim": {
+          "claim_id": "C-02",
+          "row": 3,
+          "region": "해외",
+          "receipt": "분실",
+          "amount_won": 72000
+        },
+        "columns": "EFG",
+        "status": "answered",
+        "citations": [
+          {
+            "doc_id": "D04",
+            "text": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다."
+          },
+          {
+            "doc_id": "D05",
+            "text": "재발급 확인서는 해외사업팀장이 승인한다."
+          },
+          {
+            "doc_id": "D06",
+            "text": "재무팀은 승인 완료 후 출장비를 지급한다."
+          }
+        ],
+        "facts": [
+          {
+            "subject": "해외 영수증 분실",
+            "relation": "제출 필요",
+            "value": "현지 업체의 재발급 확인서",
+            "doc_id": "D04",
+            "condition": ""
+          },
+          {
+            "subject": "재발급 확인서",
+            "relation": "승인자",
+            "value": "해외사업팀장",
+            "doc_id": "D05",
+            "condition": ""
+          },
+          {
+            "subject": "출장비 지급",
+            "relation": "지급 담당",
+            "value": "재무팀",
+            "doc_id": "D06",
+            "condition": "승인 완료 후"
+          }
+        ],
+        "issues": []
+      },
+      "Q05": {
+        "claim": {
+          "claim_id": "C-01",
+          "row": 2,
+          "region": "국내",
+          "receipt": "분실",
+          "amount_won": 48000
+        },
+        "columns": "D",
+        "status": "abstained",
+        "citations": [],
+        "facts": [],
+        "issues": []
+      }
+    }
+  },
+  "sha256": "4f9a47e5fdb239b7b93fb08e75bf3171b4e463bb3af6e3e2733aaf1feff43265"
+}

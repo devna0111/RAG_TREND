@@ -1,0 +1,1246 @@
+{
+  "week": 7,
+  "previous_sha256": "527f2e1cba3fb45191f45561db8761c40d489412a941d3239bf3e99940d564bd",
+  "data": {
+    "trials": {
+      "Q01": {
+        "A": {
+          "route": "vector",
+          "budget": 1,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장비는 언제까지 정산 신청해야 하나?",
+              "document_ids": [
+                "D03",
+                "D01",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "text": "국내 출장비 정산 신청 기한은 복귀 후 7일 이내다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        },
+        "B": {
+          "route": "local",
+          "budget": 1,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장비는 언제까지 정산 신청해야 하나?",
+              "document_ids": [
+                "D03",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "text": "국내 출장비 정산 신청 기한은 복귀 후 7일 이내다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        },
+        "C": {
+          "route": "vector",
+          "budget": 2,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장비는 언제까지 정산 신청해야 하나?",
+              "document_ids": [
+                "D03",
+                "D01",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "text": "국내 출장비 정산 신청 기한은 복귀 후 7일 이내다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        },
+        "D": {
+          "route": "vector",
+          "budget": 2,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장비는 언제까지 정산 신청해야 하나?",
+              "document_ids": [
+                "D03",
+                "D01",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "text": "국내 출장비 정산 신청 기한은 복귀 후 7일 이내다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        }
+      },
+      "Q02": {
+        "A": {
+          "route": "vector",
+          "budget": 1,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장 영수증을 잃어버렸다. 필요 서류와 승인자는?",
+              "document_ids": [
+                "D01",
+                "D04",
+                "D03"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D04",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "text": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다."
+            }
+          ],
+          "missing": [
+            [
+              "분실확인서",
+              "승인자"
+            ]
+          ],
+          "status": "partial",
+          "stop_reason": "search_budget_exhausted"
+        },
+        "B": {
+          "route": "local",
+          "budget": 1,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장 영수증을 잃어버렸다. 필요 서류와 승인자는?",
+              "document_ids": [
+                "D01",
+                "D02",
+                "D03"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D02",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "text": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D02",
+              "text": "분실확인서는 소속 부서장이 승인한다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        },
+        "C": {
+          "route": "vector",
+          "budget": 2,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장 영수증을 잃어버렸다. 필요 서류와 승인자는?",
+              "document_ids": [
+                "D01",
+                "D04",
+                "D03"
+              ]
+            },
+            {
+              "round": 2,
+              "query": "분실확인서 승인자",
+              "document_ids": [
+                "D02",
+                "D01",
+                "D05"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "rounds": [
+                1,
+                2
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D04",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e4",
+              "doc_id": "D02",
+              "rounds": [
+                2
+              ]
+            },
+            {
+              "evidence_id": "e5",
+              "doc_id": "D05",
+              "rounds": [
+                2
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "text": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e4",
+              "doc_id": "D02",
+              "text": "분실확인서는 소속 부서장이 승인한다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        },
+        "D": {
+          "route": "local",
+          "budget": 2,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장 영수증을 잃어버렸다. 필요 서류와 승인자는?",
+              "document_ids": [
+                "D01",
+                "D02",
+                "D03"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D02",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "text": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D02",
+              "text": "분실확인서는 소속 부서장이 승인한다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        }
+      },
+      "Q03": {
+        "A": {
+          "route": "vector",
+          "budget": 1,
+          "searches": [
+            {
+              "round": 1,
+              "query": "해외 출장 영수증을 잃어버렸을 때 승인자와 지급 담당은 각각 누구인가?",
+              "document_ids": [
+                "D04",
+                "D01",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D04",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D04",
+              "text": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "text": "재무팀은 승인 완료 후 출장비를 지급한다."
+            }
+          ],
+          "missing": [
+            [
+              "재발급 확인서",
+              "승인자"
+            ]
+          ],
+          "status": "partial",
+          "stop_reason": "search_budget_exhausted"
+        },
+        "B": {
+          "route": "local",
+          "budget": 1,
+          "searches": [
+            {
+              "round": 1,
+              "query": "해외 출장 영수증을 잃어버렸을 때 승인자와 지급 담당은 각각 누구인가?",
+              "document_ids": [
+                "D04",
+                "D05",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D04",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D05",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D04",
+              "text": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D05",
+              "text": "재발급 확인서는 해외사업팀장이 승인한다."
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "text": "재무팀은 승인 완료 후 출장비를 지급한다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        },
+        "C": {
+          "route": "vector",
+          "budget": 2,
+          "searches": [
+            {
+              "round": 1,
+              "query": "해외 출장 영수증을 잃어버렸을 때 승인자와 지급 담당은 각각 누구인가?",
+              "document_ids": [
+                "D04",
+                "D01",
+                "D06"
+              ]
+            },
+            {
+              "round": 2,
+              "query": "재발급 확인서 승인자",
+              "document_ids": [
+                "D05",
+                "D04",
+                "D02"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D04",
+              "rounds": [
+                1,
+                2
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e4",
+              "doc_id": "D05",
+              "rounds": [
+                2
+              ]
+            },
+            {
+              "evidence_id": "e5",
+              "doc_id": "D02",
+              "rounds": [
+                2
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D04",
+              "text": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e4",
+              "doc_id": "D05",
+              "text": "재발급 확인서는 해외사업팀장이 승인한다."
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "text": "재무팀은 승인 완료 후 출장비를 지급한다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        },
+        "D": {
+          "route": "local",
+          "budget": 2,
+          "searches": [
+            {
+              "round": 1,
+              "query": "해외 출장 영수증을 잃어버렸을 때 승인자와 지급 담당은 각각 누구인가?",
+              "document_ids": [
+                "D04",
+                "D05",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D04",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D05",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D04",
+              "text": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D05",
+              "text": "재발급 확인서는 해외사업팀장이 승인한다."
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "text": "재무팀은 승인 완료 후 출장비를 지급한다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        }
+      },
+      "Q04": {
+        "A": {
+          "route": "vector",
+          "budget": 1,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내외 영수증 분실 처리 절차의 공통점과 차이점은?",
+              "document_ids": [
+                "D01",
+                "D04",
+                "D02",
+                "D03"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D04",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D02",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e4",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "text": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D02",
+              "text": "분실확인서는 소속 부서장이 승인한다."
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D04",
+              "text": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다."
+            }
+          ],
+          "missing": [
+            [
+              "재발급 확인서",
+              "승인자"
+            ],
+            [
+              "출장비 지급",
+              "지급 담당"
+            ]
+          ],
+          "status": "partial",
+          "stop_reason": "search_budget_exhausted"
+        },
+        "B": {
+          "route": "global",
+          "budget": 1,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내외 영수증 분실 처리 절차의 공통점과 차이점은?",
+              "document_ids": [
+                "D01",
+                "D02",
+                "D04",
+                "D05",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D02",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D04",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e4",
+              "doc_id": "D05",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e5",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "text": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D02",
+              "text": "분실확인서는 소속 부서장이 승인한다."
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D04",
+              "text": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e4",
+              "doc_id": "D05",
+              "text": "재발급 확인서는 해외사업팀장이 승인한다."
+            },
+            {
+              "evidence_id": "e5",
+              "doc_id": "D06",
+              "text": "재무팀은 승인 완료 후 출장비를 지급한다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        },
+        "C": {
+          "route": "vector",
+          "budget": 2,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내외 영수증 분실 처리 절차의 공통점과 차이점은?",
+              "document_ids": [
+                "D01",
+                "D04",
+                "D02",
+                "D03"
+              ]
+            },
+            {
+              "round": 2,
+              "query": "재발급 확인서 승인자",
+              "document_ids": [
+                "D05",
+                "D04",
+                "D02",
+                "D01",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "rounds": [
+                1,
+                2
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D04",
+              "rounds": [
+                1,
+                2
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D02",
+              "rounds": [
+                1,
+                2
+              ]
+            },
+            {
+              "evidence_id": "e4",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e5",
+              "doc_id": "D05",
+              "rounds": [
+                2
+              ]
+            },
+            {
+              "evidence_id": "e6",
+              "doc_id": "D06",
+              "rounds": [
+                2
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "text": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D02",
+              "text": "분실확인서는 소속 부서장이 승인한다."
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D04",
+              "text": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e5",
+              "doc_id": "D05",
+              "text": "재발급 확인서는 해외사업팀장이 승인한다."
+            },
+            {
+              "evidence_id": "e6",
+              "doc_id": "D06",
+              "text": "재무팀은 승인 완료 후 출장비를 지급한다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        },
+        "D": {
+          "route": "global",
+          "budget": 2,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내외 영수증 분실 처리 절차의 공통점과 차이점은?",
+              "document_ids": [
+                "D01",
+                "D02",
+                "D04",
+                "D05",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D02",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D04",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e4",
+              "doc_id": "D05",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e5",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D01",
+              "text": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D02",
+              "text": "분실확인서는 소속 부서장이 승인한다."
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D04",
+              "text": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다."
+            },
+            {
+              "evidence_id": "e4",
+              "doc_id": "D05",
+              "text": "재발급 확인서는 해외사업팀장이 승인한다."
+            },
+            {
+              "evidence_id": "e5",
+              "doc_id": "D06",
+              "text": "재무팀은 승인 완료 후 출장비를 지급한다."
+            }
+          ],
+          "missing": [],
+          "status": "answered",
+          "stop_reason": "evidence_complete"
+        }
+      },
+      "Q05": {
+        "A": {
+          "route": "vector",
+          "budget": 1,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장 택시비의 1일 한도는 얼마인가?",
+              "document_ids": [
+                "D03",
+                "D01",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D01",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [],
+          "missing": [
+            [
+              "출장비",
+              "한도"
+            ]
+          ],
+          "status": "abstained",
+          "stop_reason": "search_budget_exhausted"
+        },
+        "B": {
+          "route": "local",
+          "budget": 1,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장 택시비의 1일 한도는 얼마인가?",
+              "document_ids": [
+                "D03",
+                "D06"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "rounds": [
+                1
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D06",
+              "rounds": [
+                1
+              ]
+            }
+          ],
+          "citations": [],
+          "missing": [
+            [
+              "출장비",
+              "한도"
+            ]
+          ],
+          "status": "abstained",
+          "stop_reason": "search_budget_exhausted"
+        },
+        "C": {
+          "route": "vector",
+          "budget": 2,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장 택시비의 1일 한도는 얼마인가?",
+              "document_ids": [
+                "D03",
+                "D01",
+                "D06"
+              ]
+            },
+            {
+              "round": 2,
+              "query": "출장비 한도",
+              "document_ids": [
+                "D06",
+                "D03",
+                "D01"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "rounds": [
+                1,
+                2
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D01",
+              "rounds": [
+                1,
+                2
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "rounds": [
+                1,
+                2
+              ]
+            }
+          ],
+          "citations": [],
+          "missing": [
+            [
+              "출장비",
+              "한도"
+            ]
+          ],
+          "status": "abstained",
+          "stop_reason": "no_new_evidence"
+        },
+        "D": {
+          "route": "vector",
+          "budget": 2,
+          "searches": [
+            {
+              "round": 1,
+              "query": "국내 출장 택시비의 1일 한도는 얼마인가?",
+              "document_ids": [
+                "D03",
+                "D01",
+                "D06"
+              ]
+            },
+            {
+              "round": 2,
+              "query": "출장비 한도",
+              "document_ids": [
+                "D06",
+                "D03",
+                "D01"
+              ]
+            }
+          ],
+          "ledger": [
+            {
+              "evidence_id": "e1",
+              "doc_id": "D03",
+              "rounds": [
+                1,
+                2
+              ]
+            },
+            {
+              "evidence_id": "e2",
+              "doc_id": "D01",
+              "rounds": [
+                1,
+                2
+              ]
+            },
+            {
+              "evidence_id": "e3",
+              "doc_id": "D06",
+              "rounds": [
+                1,
+                2
+              ]
+            }
+          ],
+          "citations": [],
+          "missing": [
+            [
+              "출장비",
+              "한도"
+            ]
+          ],
+          "status": "abstained",
+          "stop_reason": "no_new_evidence"
+        }
+      }
+    }
+  },
+  "sha256": "2644ef40a7ecaf0147b06dfd8de48f3a7624fb98540a3acc6ee5e4af32f0b04a"
+}

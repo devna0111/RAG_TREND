@@ -4,6 +4,8 @@ from collections.abc import Callable
 
 from rag_lab.correction import inspect_evidence, repair_query
 from rag_lab.foundations.step_01_load_documents import load_documents
+from rag_lab.knowledge_graph import ALIASES
+from rag_lab.ontology import FACTS
 from rag_lab.verification import cite_verified
 
 
@@ -15,14 +17,20 @@ def decide_status(claims: list, missing: list, *, failed: bool) -> str:
 
 
 def run_agent(question: str, search: Callable[[str], list[str]], *, route: str,
-              k: int = 3, budget: int = 2) -> dict:
-    """질문과 검색 도구를 받아 호출 내역, 인용, 빈칸, 종료 원인을 반환한다."""
+              k: int = 3, budget: int = 2, documents: dict[str, str] | None = None,
+              facts=FACTS, aliases=ALIASES) -> dict:
+    """호출 내역, 인용, 빈칸, 종료 원인을 반환한다.
+
+    누적 실습에서는 한 실행의 원문, 검증된 관계와 별칭을 함께 전달한다.
+    생략하면 기존 주제별 실습의 공통 자료를 쓴다.
+    """
     if budget not in (1, 2) or k < 1:
         raise ValueError("검색은 1~2라운드, K는 1 이상입니다.")
-    documents = load_documents()
+    if documents is None:
+        documents = load_documents()
     query = question
     seen, searches = [], []
-    found, missing = inspect_evidence(question, seen)
+    found, missing = inspect_evidence(question, seen, facts=facts, aliases=aliases)
     failed = False
     for turn in range(1, budget + 1):
         event = {"round": turn, "query": query, "document_ids": []}
@@ -39,7 +47,7 @@ def run_agent(question: str, search: Callable[[str], list[str]], *, route: str,
             reason = "no_new_evidence"
             break
         seen = list(dict.fromkeys(seen + hits))
-        found, missing = inspect_evidence(question, seen)
+        found, missing = inspect_evidence(question, seen, facts=facts, aliases=aliases)
         if not missing:
             reason = "evidence_complete"
             break

@@ -1,0 +1,552 @@
+{
+  "week": 5,
+  "previous_sha256": "0f8e4139a4710b17db4975057c827e9096c4697f9b550b6e230692ae3de15724",
+  "data": {
+    "results": {
+      "Q01": {
+        "basic": {
+          "unit_ids": [
+            "U-D03",
+            "U-D01",
+            "U-D06",
+            "U-D04"
+          ],
+          "document_ids": [
+            "D03",
+            "D01",
+            "D06",
+            "D04"
+          ],
+          "top_k": [
+            "D03",
+            "D01",
+            "D06"
+          ],
+          "recall": 1.0
+        },
+        "local": {
+          "seeds": [
+            "국내 출장비 정산",
+            "출장비 지급"
+          ],
+          "relationship_ids": [
+            "R03",
+            "R06"
+          ],
+          "document_ids": [
+            "D03",
+            "D06"
+          ],
+          "top_k": [
+            "D03",
+            "D06"
+          ],
+          "recall": 1.0
+        },
+        "global": {
+          "report_ids": [
+            "P02",
+            "P04",
+            "P01"
+          ],
+          "relationship_ids": [
+            "R03",
+            "R06",
+            "R01",
+            "R02"
+          ],
+          "document_ids": [
+            "D03",
+            "D06",
+            "D01",
+            "D02"
+          ],
+          "top_k": [
+            "D03",
+            "D06",
+            "D01"
+          ],
+          "recall": 1.0
+        },
+        "drift": {
+          "report_ids": [
+            "P02",
+            "P04",
+            "P01"
+          ],
+          "follow_ups": [
+            {
+              "report_id": "P02",
+              "query": "국내 출장비 정산 신청 기한",
+              "new_docs": [
+                "D03"
+              ]
+            }
+          ],
+          "budget_limited": false,
+          "document_ids": [
+            "D03"
+          ],
+          "top_k": [
+            "D03"
+          ],
+          "recall": 1.0
+        }
+      },
+      "Q02": {
+        "basic": {
+          "unit_ids": [
+            "U-D01",
+            "U-D04",
+            "U-D03",
+            "U-D06",
+            "U-D02"
+          ],
+          "document_ids": [
+            "D01",
+            "D04",
+            "D03",
+            "D06",
+            "D02"
+          ],
+          "top_k": [
+            "D01",
+            "D04",
+            "D03"
+          ],
+          "recall": 0.5
+        },
+        "local": {
+          "seeds": [
+            "국내 영수증 분실",
+            "국내 출장비 정산"
+          ],
+          "relationship_ids": [
+            "R01",
+            "R02",
+            "R03"
+          ],
+          "document_ids": [
+            "D01",
+            "D02",
+            "D03"
+          ],
+          "top_k": [
+            "D01",
+            "D02",
+            "D03"
+          ],
+          "recall": 1.0
+        },
+        "global": {
+          "report_ids": [
+            "P01",
+            "P03",
+            "P02"
+          ],
+          "relationship_ids": [
+            "R01",
+            "R02",
+            "R04",
+            "R05",
+            "R03"
+          ],
+          "document_ids": [
+            "D01",
+            "D02",
+            "D04",
+            "D05",
+            "D03"
+          ],
+          "top_k": [
+            "D01",
+            "D02",
+            "D04"
+          ],
+          "recall": 1.0
+        },
+        "drift": {
+          "report_ids": [
+            "P01",
+            "P03",
+            "P02"
+          ],
+          "follow_ups": [
+            {
+              "report_id": "P01",
+              "query": "국내 영수증 분실 제출 필요",
+              "new_docs": [
+                "D01",
+                "D02"
+              ]
+            }
+          ],
+          "budget_limited": false,
+          "document_ids": [
+            "D01",
+            "D02"
+          ],
+          "top_k": [
+            "D01",
+            "D02"
+          ],
+          "recall": 1.0
+        }
+      },
+      "Q03": {
+        "basic": {
+          "unit_ids": [
+            "U-D04",
+            "U-D01",
+            "U-D06",
+            "U-D05",
+            "U-D02"
+          ],
+          "document_ids": [
+            "D04",
+            "D01",
+            "D06",
+            "D05",
+            "D02"
+          ],
+          "top_k": [
+            "D04",
+            "D01",
+            "D06"
+          ],
+          "recall": 0.6666666666666666
+        },
+        "local": {
+          "seeds": [
+            "해외 영수증 분실",
+            "출장비 지급"
+          ],
+          "relationship_ids": [
+            "R04",
+            "R05",
+            "R06"
+          ],
+          "document_ids": [
+            "D04",
+            "D05",
+            "D06"
+          ],
+          "top_k": [
+            "D04",
+            "D05",
+            "D06"
+          ],
+          "recall": 1.0
+        },
+        "global": {
+          "report_ids": [
+            "P03",
+            "P04",
+            "P01"
+          ],
+          "relationship_ids": [
+            "R04",
+            "R05",
+            "R06",
+            "R01",
+            "R02"
+          ],
+          "document_ids": [
+            "D04",
+            "D05",
+            "D06",
+            "D01",
+            "D02"
+          ],
+          "top_k": [
+            "D04",
+            "D05",
+            "D06"
+          ],
+          "recall": 1.0
+        },
+        "drift": {
+          "report_ids": [
+            "P03",
+            "P04",
+            "P01"
+          ],
+          "follow_ups": [
+            {
+              "report_id": "P03",
+              "query": "해외 영수증 분실 제출 필요",
+              "new_docs": [
+                "D04",
+                "D05"
+              ]
+            },
+            {
+              "report_id": "P04",
+              "query": "출장비 지급 지급 담당",
+              "new_docs": [
+                "D06"
+              ]
+            }
+          ],
+          "budget_limited": false,
+          "document_ids": [
+            "D04",
+            "D05",
+            "D06"
+          ],
+          "top_k": [
+            "D04",
+            "D05",
+            "D06"
+          ],
+          "recall": 1.0
+        }
+      },
+      "Q04": {
+        "basic": {
+          "unit_ids": [
+            "U-D01",
+            "U-D04",
+            "U-D02",
+            "U-D03"
+          ],
+          "document_ids": [
+            "D01",
+            "D04",
+            "D02",
+            "D03"
+          ],
+          "top_k": [
+            "D01",
+            "D04",
+            "D02",
+            "D03"
+          ],
+          "recall": 0.6
+        },
+        "local": {
+          "seeds": [
+            "국내 영수증 분실",
+            "해외 영수증 분실"
+          ],
+          "relationship_ids": [
+            "R01",
+            "R02",
+            "R04",
+            "R05"
+          ],
+          "document_ids": [
+            "D01",
+            "D02",
+            "D04",
+            "D05"
+          ],
+          "top_k": [
+            "D01",
+            "D02",
+            "D04",
+            "D05"
+          ],
+          "recall": 0.8
+        },
+        "global": {
+          "report_ids": [
+            "P01",
+            "P03",
+            "P04"
+          ],
+          "relationship_ids": [
+            "R01",
+            "R02",
+            "R04",
+            "R05",
+            "R06"
+          ],
+          "document_ids": [
+            "D01",
+            "D02",
+            "D04",
+            "D05",
+            "D06"
+          ],
+          "top_k": [
+            "D01",
+            "D02",
+            "D04",
+            "D05",
+            "D06"
+          ],
+          "recall": 1.0
+        },
+        "drift": {
+          "report_ids": [
+            "P01",
+            "P03",
+            "P04"
+          ],
+          "follow_ups": [
+            {
+              "report_id": "P01",
+              "query": "국내 영수증 분실 제출 필요",
+              "new_docs": [
+                "D01",
+                "D02"
+              ]
+            },
+            {
+              "report_id": "P03",
+              "query": "해외 영수증 분실 제출 필요",
+              "new_docs": [
+                "D04",
+                "D05"
+              ]
+            },
+            {
+              "report_id": "P04",
+              "query": "출장비 지급 지급 담당",
+              "new_docs": [
+                "D06"
+              ]
+            }
+          ],
+          "budget_limited": false,
+          "document_ids": [
+            "D01",
+            "D02",
+            "D04",
+            "D05",
+            "D06"
+          ],
+          "top_k": [
+            "D01",
+            "D02",
+            "D04",
+            "D05",
+            "D06"
+          ],
+          "recall": 1.0
+        }
+      },
+      "Q05": {
+        "basic": {
+          "unit_ids": [
+            "U-D03",
+            "U-D01",
+            "U-D06",
+            "U-D04"
+          ],
+          "document_ids": [
+            "D03",
+            "D01",
+            "D06",
+            "D04"
+          ],
+          "top_k": [
+            "D03",
+            "D01",
+            "D06"
+          ],
+          "recall": null
+        },
+        "local": {
+          "seeds": [
+            "국내 출장비 정산",
+            "출장비 지급"
+          ],
+          "relationship_ids": [
+            "R03",
+            "R06"
+          ],
+          "document_ids": [
+            "D03",
+            "D06"
+          ],
+          "top_k": [
+            "D03",
+            "D06"
+          ],
+          "recall": null
+        },
+        "global": {
+          "report_ids": [
+            "P02",
+            "P01"
+          ],
+          "relationship_ids": [
+            "R03",
+            "R01",
+            "R02"
+          ],
+          "document_ids": [
+            "D03",
+            "D01",
+            "D02"
+          ],
+          "top_k": [
+            "D03",
+            "D01",
+            "D02"
+          ],
+          "recall": null
+        },
+        "drift": {
+          "report_ids": [
+            "P02",
+            "P01"
+          ],
+          "follow_ups": [],
+          "budget_limited": false,
+          "document_ids": [],
+          "top_k": [],
+          "recall": null
+        }
+      }
+    },
+    "recovered_groups": [
+      {
+        "case_id": "Q02",
+        "group": [
+          "D02"
+        ],
+        "recovered_by": [
+          "local",
+          "global",
+          "drift"
+        ]
+      },
+      {
+        "case_id": "Q03",
+        "group": [
+          "D05"
+        ],
+        "recovered_by": [
+          "local",
+          "global",
+          "drift"
+        ]
+      },
+      {
+        "case_id": "Q04",
+        "group": [
+          "D05"
+        ],
+        "recovered_by": [
+          "local",
+          "global",
+          "drift"
+        ]
+      },
+      {
+        "case_id": "Q04",
+        "group": [
+          "D06"
+        ],
+        "recovered_by": [
+          "global",
+          "drift"
+        ]
+      }
+    ]
+  },
+  "sha256": "311c5438fc6bbc8d2904f6870459341801956b9526e7bc9cc082f33d192749e2"
+}

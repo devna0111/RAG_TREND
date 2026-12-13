@@ -1,0 +1,335 @@
+{
+  "week": 4,
+  "previous_sha256": "83fccbd468c74f8ceceb6ade020ed4a2a9c2031a658eddd7d5177682a7510616",
+  "data": {
+    "documents": {
+      "D01": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다.",
+      "D02": "분실확인서는 소속 부서장이 승인한다.",
+      "D03": "국내 출장비 정산 신청 기한은 복귀 후 7일 이내다.",
+      "D04": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다.",
+      "D05": "재발급 확인서는 해외사업팀장이 승인한다.",
+      "D06": "재무팀은 승인 완료 후 출장비를 지급한다."
+    },
+    "text_units": {
+      "U-D01": {
+        "document_id": "D01",
+        "start": 0,
+        "end": 31,
+        "text": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다."
+      },
+      "U-D02": {
+        "document_id": "D02",
+        "start": 0,
+        "end": 20,
+        "text": "분실확인서는 소속 부서장이 승인한다."
+      },
+      "U-D03": {
+        "document_id": "D03",
+        "start": 0,
+        "end": 29,
+        "text": "국내 출장비 정산 신청 기한은 복귀 후 7일 이내다."
+      },
+      "U-D04": {
+        "document_id": "D04",
+        "start": 0,
+        "end": 40,
+        "text": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다."
+      },
+      "U-D05": {
+        "document_id": "D05",
+        "start": 0,
+        "end": 22,
+        "text": "재발급 확인서는 해외사업팀장이 승인한다."
+      },
+      "U-D06": {
+        "document_id": "D06",
+        "start": 0,
+        "end": 23,
+        "text": "재무팀은 승인 완료 후 출장비를 지급한다."
+      }
+    },
+    "entities": {
+      "국내 영수증 분실": {
+        "type": "분실 상황",
+        "labels": [
+          "국내 영수증 분실"
+        ],
+        "text_unit_ids": [
+          "U-D01"
+        ]
+      },
+      "분실확인서": {
+        "type": "증빙 서류",
+        "labels": [
+          "분실확인서"
+        ],
+        "text_unit_ids": [
+          "U-D01",
+          "U-D02"
+        ]
+      },
+      "소속 부서장": {
+        "type": "직책",
+        "labels": [
+          "소속 부서장"
+        ],
+        "text_unit_ids": [
+          "U-D02"
+        ]
+      },
+      "국내 출장비 정산": {
+        "type": "정산 업무",
+        "labels": [
+          "국내 출장비 정산"
+        ],
+        "text_unit_ids": [
+          "U-D03"
+        ]
+      },
+      "복귀 후 7일 이내": {
+        "type": "기간",
+        "labels": [
+          "복귀 후 7일 이내"
+        ],
+        "text_unit_ids": [
+          "U-D03"
+        ]
+      },
+      "해외 영수증 분실": {
+        "type": "분실 상황",
+        "labels": [
+          "해외 영수증 분실"
+        ],
+        "text_unit_ids": [
+          "U-D04"
+        ]
+      },
+      "재발급 확인서": {
+        "type": "증빙 서류",
+        "labels": [
+          "현지 업체의 재발급 확인서",
+          "재발급 확인서"
+        ],
+        "text_unit_ids": [
+          "U-D04",
+          "U-D05"
+        ]
+      },
+      "해외사업팀장": {
+        "type": "직책",
+        "labels": [
+          "해외사업팀장"
+        ],
+        "text_unit_ids": [
+          "U-D05"
+        ]
+      },
+      "출장비 지급": {
+        "type": "지급 업무",
+        "labels": [
+          "출장비 지급"
+        ],
+        "text_unit_ids": [
+          "U-D06"
+        ]
+      },
+      "재무팀": {
+        "type": "부서",
+        "labels": [
+          "재무팀"
+        ],
+        "text_unit_ids": [
+          "U-D06"
+        ]
+      }
+    },
+    "relationships": {
+      "R01": {
+        "source": "국내 영수증 분실",
+        "target": "분실확인서",
+        "subject": "국내 영수증 분실",
+        "relation": "제출 필요",
+        "value": "분실확인서",
+        "condition": "",
+        "text_unit_id": "U-D01"
+      },
+      "R02": {
+        "source": "분실확인서",
+        "target": "소속 부서장",
+        "subject": "분실확인서",
+        "relation": "승인자",
+        "value": "소속 부서장",
+        "condition": "",
+        "text_unit_id": "U-D02"
+      },
+      "R03": {
+        "source": "국내 출장비 정산",
+        "target": "복귀 후 7일 이내",
+        "subject": "국내 출장비 정산",
+        "relation": "신청 기한",
+        "value": "복귀 후 7일 이내",
+        "condition": "",
+        "text_unit_id": "U-D03"
+      },
+      "R04": {
+        "source": "해외 영수증 분실",
+        "target": "재발급 확인서",
+        "subject": "해외 영수증 분실",
+        "relation": "제출 필요",
+        "value": "현지 업체의 재발급 확인서",
+        "condition": "",
+        "text_unit_id": "U-D04"
+      },
+      "R05": {
+        "source": "재발급 확인서",
+        "target": "해외사업팀장",
+        "subject": "재발급 확인서",
+        "relation": "승인자",
+        "value": "해외사업팀장",
+        "condition": "",
+        "text_unit_id": "U-D05"
+      },
+      "R06": {
+        "source": "출장비 지급",
+        "target": "재무팀",
+        "subject": "출장비 지급",
+        "relation": "지급 담당",
+        "value": "재무팀",
+        "condition": "승인 완료 후",
+        "text_unit_id": "U-D06"
+      }
+    },
+    "communities": {
+      "C01": {
+        "entity_names": [
+          "국내 영수증 분실",
+          "분실확인서",
+          "소속 부서장"
+        ],
+        "relationship_ids": [
+          "R01",
+          "R02"
+        ]
+      },
+      "C02": {
+        "entity_names": [
+          "국내 출장비 정산",
+          "복귀 후 7일 이내"
+        ],
+        "relationship_ids": [
+          "R03"
+        ]
+      },
+      "C03": {
+        "entity_names": [
+          "재발급 확인서",
+          "해외 영수증 분실",
+          "해외사업팀장"
+        ],
+        "relationship_ids": [
+          "R04",
+          "R05"
+        ]
+      },
+      "C04": {
+        "entity_names": [
+          "재무팀",
+          "출장비 지급"
+        ],
+        "relationship_ids": [
+          "R06"
+        ]
+      }
+    },
+    "community_reports": {
+      "P01": {
+        "community_id": "C01",
+        "summary": "국내 영수증 분실 → 제출 필요 → 분실확인서\n분실확인서 → 승인자 → 소속 부서장"
+      },
+      "P02": {
+        "community_id": "C02",
+        "summary": "국내 출장비 정산 → 신청 기한 → 복귀 후 7일 이내"
+      },
+      "P03": {
+        "community_id": "C03",
+        "summary": "해외 영수증 분실 → 제출 필요 → 현지 업체의 재발급 확인서\n재발급 확인서 → 승인자 → 해외사업팀장"
+      },
+      "P04": {
+        "community_id": "C04",
+        "summary": "출장비 지급 → 지급 담당 → 재무팀 (승인 완료 후)"
+      }
+    },
+    "baseline": "vector",
+    "missed_groups": [
+      {
+        "case_id": "Q02",
+        "k": 3,
+        "group": [
+          "D02"
+        ],
+        "below_k": [
+          "D02"
+        ],
+        "sources": [
+          {
+            "relationship_id": "R02",
+            "text_unit_id": "U-D02",
+            "doc_id": "D02",
+            "text": "분실확인서는 소속 부서장이 승인한다."
+          }
+        ]
+      },
+      {
+        "case_id": "Q03",
+        "k": 3,
+        "group": [
+          "D05"
+        ],
+        "below_k": [
+          "D05"
+        ],
+        "sources": [
+          {
+            "relationship_id": "R05",
+            "text_unit_id": "U-D05",
+            "doc_id": "D05",
+            "text": "재발급 확인서는 해외사업팀장이 승인한다."
+          }
+        ]
+      },
+      {
+        "case_id": "Q04",
+        "k": 5,
+        "group": [
+          "D05"
+        ],
+        "below_k": [],
+        "sources": [
+          {
+            "relationship_id": "R05",
+            "text_unit_id": "U-D05",
+            "doc_id": "D05",
+            "text": "재발급 확인서는 해외사업팀장이 승인한다."
+          }
+        ]
+      },
+      {
+        "case_id": "Q04",
+        "k": 5,
+        "group": [
+          "D06"
+        ],
+        "below_k": [],
+        "sources": [
+          {
+            "relationship_id": "R06",
+            "text_unit_id": "U-D06",
+            "doc_id": "D06",
+            "text": "재무팀은 승인 완료 후 출장비를 지급한다."
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": "0f8e4139a4710b17db4975057c827e9096c4697f9b550b6e230692ae3de15724"
+}

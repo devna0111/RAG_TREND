@@ -5,9 +5,10 @@ from rag_lab.ontology import FACTS, TYPES, Fact
 from rag_lab.routing import requested_fields
 
 
-def inspect_evidence(question: str, document_ids: list[str]) -> tuple[list[Fact], list[tuple[str, str]]]:
-    """가져온 문서의 주석 안에서만 사실을 찾고 미확인 항목의 검색어 재료를 돌려준다."""
-    visible = [fact for fact in FACTS if fact.doc_id in document_ids]
+def inspect_evidence(question: str, document_ids: list[str], *, facts=FACTS,
+                     aliases=ALIASES) -> tuple[list[Fact], list[tuple[str, str]]]:
+    """가져온 문서의 검토된 주석 안에서 사실을 찾고, 미확인 항목의 검색어 재료를 돌려준다."""
+    visible = [fact for fact in facts if fact.doc_id in document_ids]
     known = {(fact.subject, fact.relation): fact for fact in visible}
     supported, missing = [], []
     for subject, relation in requested_fields(question):
@@ -15,7 +16,7 @@ def inspect_evidence(question: str, document_ids: list[str]) -> tuple[list[Fact]
             # 지역만 알 때는 실제로 찾은 서류를 통해서만 승인자로 이동한다.
             form = known.get((subject, "제출 필요"))
             if form:
-                subject = ALIASES.get(form.value, form.value)
+                subject = aliases.get(form.value, form.value)
         fact = known.get((subject, relation))
         if fact:
             supported.append(fact)

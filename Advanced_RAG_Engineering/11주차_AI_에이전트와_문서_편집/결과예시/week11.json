@@ -1,0 +1,199 @@
+{
+  "week": 11,
+  "previous_sha256": "ee3604d5b50015d59b7630c3944032fec7c726066eada2327a5dc4b0989289b5",
+  "data": {
+    "workbook": {
+      "id": "travel-demo",
+      "name": "출장비 실습",
+      "sheetOrder": [
+        "claims"
+      ],
+      "sheets": {
+        "claims": {
+          "id": "claims",
+          "name": "출장정산",
+          "rowCount": 20,
+          "columnCount": 10,
+          "cellData": {
+            "0": {
+              "0": {
+                "v": "건 ID"
+              },
+              "1": {
+                "v": "출장 구분"
+              },
+              "2": {
+                "v": "영수증"
+              },
+              "3": {
+                "v": "청구액(원)"
+              },
+              "4": {
+                "v": "제출서류"
+              },
+              "5": {
+                "v": "승인자"
+              },
+              "6": {
+                "v": "근거 ID"
+              }
+            },
+            "1": {
+              "0": {
+                "v": "C-01"
+              },
+              "1": {
+                "v": "국내"
+              },
+              "2": {
+                "v": "분실"
+              },
+              "3": {
+                "v": 48000
+              }
+            },
+            "2": {
+              "0": {
+                "v": "C-02"
+              },
+              "1": {
+                "v": "해외"
+              },
+              "2": {
+                "v": "분실"
+              },
+              "3": {
+                "v": 72000
+              }
+            },
+            "3": {
+              "0": {
+                "v": "합계"
+              },
+              "3": {
+                "f": "=SUM(D2:D3)"
+              }
+            }
+          }
+        }
+      }
+    },
+    "answers": {
+      "Q02": {
+        "제출 필요": {
+          "value": "분실확인서",
+          "doc_id": "D01",
+          "condition": ""
+        },
+        "승인자": {
+          "value": "소속 부서장",
+          "doc_id": "D02",
+          "condition": ""
+        }
+      },
+      "Q03": {
+        "제출 필요": {
+          "value": "현지 업체의 재발급 확인서",
+          "doc_id": "D04",
+          "condition": ""
+        },
+        "승인자": {
+          "value": "해외사업팀장",
+          "doc_id": "D05",
+          "condition": ""
+        },
+        "지급 담당": {
+          "value": "재무팀",
+          "doc_id": "D06",
+          "condition": "승인 완료 후"
+        }
+      },
+      "Q05": {}
+    },
+    "proposals": {
+      "Q02": {
+        "question_id": "Q02",
+        "selected": "B",
+        "base_version": 1,
+        "workbook_id": "travel-demo",
+        "sheet_id": "claims",
+        "claim": {
+          "claim_id": "C-01",
+          "row": 2,
+          "region": "국내",
+          "receipt": "분실",
+          "amount_won": 48000
+        },
+        "range": "E2:G2",
+        "before": [
+          [
+            null,
+            null,
+            null
+          ]
+        ],
+        "after": [
+          [
+            "분실확인서",
+            "소속 부서장",
+            "D01,D02"
+          ]
+        ],
+        "evidence": {
+          "E2": "D01",
+          "F2": "D02"
+        },
+        "sources": {
+          "D01": "국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다.",
+          "D02": "분실확인서는 소속 부서장이 승인한다."
+        },
+        "proposal_id": "e114b831f8719971bd9d390ca4989afc7ad8a1075e23e9cffc59be5110ddb1c1"
+      },
+      "Q03": {
+        "question_id": "Q03",
+        "selected": "B",
+        "base_version": 1,
+        "workbook_id": "travel-demo",
+        "sheet_id": "claims",
+        "claim": {
+          "claim_id": "C-02",
+          "row": 3,
+          "region": "해외",
+          "receipt": "분실",
+          "amount_won": 72000
+        },
+        "range": "E3:G3",
+        "before": [
+          [
+            null,
+            null,
+            null
+          ]
+        ],
+        "after": [
+          [
+            "현지 업체의 재발급 확인서",
+            "해외사업팀장",
+            "D04,D05"
+          ]
+        ],
+        "evidence": {
+          "E3": "D04",
+          "F3": "D05"
+        },
+        "sources": {
+          "D04": "해외 출장 영수증을 분실한 직원은 현지 업체의 재발급 확인서를 제출한다.",
+          "D05": "재발급 확인서는 해외사업팀장이 승인한다."
+        },
+        "proposal_id": "daf2674f24c8ba1e50b820c54f07968f9d38b52465a8ae7c2cb6951df1a811b3"
+      }
+    },
+    "holds": {
+      "Q05": [
+        "abstained",
+        "protected_columns"
+      ]
+    }
+  },
+  "sha256": "4e7b4e0e2a05031426a99966d41218affcf9c333358394db0ac326366aa7b364"
+}

@@ -1,0 +1,210 @@
+{
+  "week": 12,
+  "previous_sha256": "4e7b4e0e2a05031426a99966d41218affcf9c333358394db0ac326366aa7b364",
+  "data": {
+    "selected": "B",
+    "mode": "simulated_approval_json",
+    "status": "applied",
+    "holds": {
+      "Q05": [
+        "abstained",
+        "protected_columns"
+      ]
+    },
+    "workbook": {
+      "id": "travel-demo",
+      "name": "출장비 실습",
+      "sheetOrder": [
+        "claims"
+      ],
+      "sheets": {
+        "claims": {
+          "id": "claims",
+          "name": "출장정산",
+          "rowCount": 20,
+          "columnCount": 10,
+          "cellData": {
+            "0": {
+              "0": {
+                "v": "건 ID"
+              },
+              "1": {
+                "v": "출장 구분"
+              },
+              "2": {
+                "v": "영수증"
+              },
+              "3": {
+                "v": "청구액(원)"
+              },
+              "4": {
+                "v": "제출서류"
+              },
+              "5": {
+                "v": "승인자"
+              },
+              "6": {
+                "v": "근거 ID"
+              }
+            },
+            "1": {
+              "0": {
+                "v": "C-01"
+              },
+              "1": {
+                "v": "국내"
+              },
+              "2": {
+                "v": "분실"
+              },
+              "3": {
+                "v": 48000
+              },
+              "4": {
+                "v": "분실확인서"
+              },
+              "5": {
+                "v": "소속 부서장"
+              },
+              "6": {
+                "v": "D01,D02"
+              }
+            },
+            "2": {
+              "0": {
+                "v": "C-02"
+              },
+              "1": {
+                "v": "해외"
+              },
+              "2": {
+                "v": "분실"
+              },
+              "3": {
+                "v": 72000
+              },
+              "4": {
+                "v": "현지 업체의 재발급 확인서"
+              },
+              "5": {
+                "v": "해외사업팀장"
+              },
+              "6": {
+                "v": "D04,D05"
+              }
+            },
+            "3": {
+              "0": {
+                "v": "합계"
+              },
+              "3": {
+                "f": "=SUM(D2:D3)"
+              }
+            }
+          }
+        }
+      }
+    },
+    "version": 2,
+    "completed": {
+      "e114b831f8719971bd9d390ca4989afc7ad8a1075e23e9cffc59be5110ddb1c1": {
+        "version": 2,
+        "sha256": "1293e0f8b78d2b133fc2bb81d72b01d40ac2e415645ccdb87d7a3a899633f766"
+      },
+      "daf2674f24c8ba1e50b820c54f07968f9d38b52465a8ae7c2cb6951df1a811b3": {
+        "version": 2,
+        "sha256": "1293e0f8b78d2b133fc2bb81d72b01d40ac2e415645ccdb87d7a3a899633f766"
+      }
+    },
+    "changed_cells": [
+      "E2",
+      "F2",
+      "G2",
+      "E3",
+      "F3",
+      "G3"
+    ],
+    "total": {
+      "amounts": {
+        "D2": 48000,
+        "D3": 72000
+      },
+      "formula": "=SUM(D2:D3)",
+      "expected_won": 120000,
+      "cached_won": null
+    },
+    "scenarios": {
+      "read_only": {
+        "status": "read_only",
+        "changed_cells": [],
+        "version": 1
+      },
+      "unsupported_limit": {
+        "status": "held",
+        "changed_cells": [],
+        "version": 1
+      },
+      "domestic": {
+        "status": "applied",
+        "changed_cells": [
+          "E2",
+          "F2",
+          "G2"
+        ],
+        "version": 2
+      },
+      "duplicate": {
+        "status": "already_applied",
+        "changed_cells": [],
+        "version": 2
+      },
+      "rejected": {
+        "status": "rejected",
+        "changed_cells": [],
+        "version": 1
+      },
+      "permission_denied": {
+        "status": "permission_denied",
+        "changed_cells": [],
+        "version": 1
+      },
+      "stale_version": {
+        "status": "stale_version",
+        "changed_cells": [],
+        "version": 2
+      },
+      "row_moved": {
+        "status": "row_moved",
+        "changed_cells": [],
+        "version": 1
+      },
+      "missing_approver": {
+        "status": "held",
+        "changed_cells": [],
+        "version": 1,
+        "supported": {
+          "제출 필요": {
+            "value": "분실확인서",
+            "doc_id": "D01",
+            "condition": ""
+          }
+        }
+      },
+      "overseas": {
+        "status": "applied",
+        "changed_cells": [
+          "E3",
+          "F3",
+          "G3"
+        ],
+        "version": 2
+      },
+      "payer_as_approver": {
+        "status": "proposal_changed",
+        "changed_cells": [],
+        "version": 1
+      }
+    }
+  },
+  "sha256": "919384958b1ed37c2d37660022bffaf4abe62e4e5cabb14a1cd3ea2a6af67e59"
+}

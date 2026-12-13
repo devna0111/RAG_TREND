@@ -1,0 +1,192 @@
+{
+  "week": 6,
+  "previous_sha256": "311c5438fc6bbc8d2904f6870459341801956b9526e7bc9cc082f33d192749e2",
+  "data": {
+    "validated": [
+      {
+        "subject": "국내 영수증 분실",
+        "relation": "제출 필요",
+        "value": "분실확인서",
+        "doc_id": "D01",
+        "condition": ""
+      },
+      {
+        "subject": "분실확인서",
+        "relation": "승인자",
+        "value": "소속 부서장",
+        "doc_id": "D02",
+        "condition": ""
+      },
+      {
+        "subject": "국내 출장비 정산",
+        "relation": "신청 기한",
+        "value": "복귀 후 7일 이내",
+        "doc_id": "D03",
+        "condition": ""
+      },
+      {
+        "subject": "해외 영수증 분실",
+        "relation": "제출 필요",
+        "value": "현지 업체의 재발급 확인서",
+        "doc_id": "D04",
+        "condition": ""
+      },
+      {
+        "subject": "재발급 확인서",
+        "relation": "승인자",
+        "value": "해외사업팀장",
+        "doc_id": "D05",
+        "condition": ""
+      },
+      {
+        "subject": "출장비 지급",
+        "relation": "지급 담당",
+        "value": "재무팀",
+        "doc_id": "D06",
+        "condition": "승인 완료 후"
+      }
+    ],
+    "rejected": [],
+    "error_examples": [
+      {
+        "candidate": {
+          "subject": "분실확인서",
+          "relation": "승인자",
+          "value": "해외사업팀장",
+          "doc_id": "D02",
+          "condition": ""
+        },
+        "errors": [
+          "wrong_value"
+        ],
+        "correction": {
+          "subject": "분실확인서",
+          "relation": "승인자",
+          "value": "소속 부서장",
+          "doc_id": "D02",
+          "condition": ""
+        }
+      },
+      {
+        "candidate": {
+          "subject": "분실확인서",
+          "relation": "승인자",
+          "value": "소속 부서장",
+          "doc_id": "D05",
+          "condition": ""
+        },
+        "errors": [
+          "wrong_source"
+        ],
+        "correction": {
+          "subject": "분실확인서",
+          "relation": "승인자",
+          "value": "소속 부서장",
+          "doc_id": "D02",
+          "condition": ""
+        }
+      },
+      {
+        "candidate": {
+          "subject": "분실확인서",
+          "relation": "승인자",
+          "value": "재무팀",
+          "doc_id": "D02",
+          "condition": ""
+        },
+        "errors": [
+          "type_mismatch",
+          "wrong_value"
+        ],
+        "correction": {
+          "subject": "분실확인서",
+          "relation": "승인자",
+          "value": "소속 부서장",
+          "doc_id": "D02",
+          "condition": ""
+        }
+      },
+      {
+        "candidate": {
+          "subject": "출장비 지급",
+          "relation": "지급 담당",
+          "value": "재무팀",
+          "doc_id": "D06",
+          "condition": ""
+        },
+        "errors": [
+          "wrong_condition"
+        ],
+        "correction": {
+          "subject": "출장비 지급",
+          "relation": "지급 담당",
+          "value": "재무팀",
+          "doc_id": "D06",
+          "condition": "승인 완료 후"
+        }
+      }
+    ],
+    "next_actions": {
+      "Q01": {
+        "action": "ready",
+        "query": null,
+        "missing": [],
+        "unavailable": []
+      },
+      "Q02": {
+        "action": "retry",
+        "query": "분실확인서 승인자",
+        "missing": [
+          [
+            "분실확인서",
+            "승인자"
+          ]
+        ],
+        "unavailable": []
+      },
+      "Q03": {
+        "action": "retry",
+        "query": "재발급 확인서 승인자",
+        "missing": [
+          [
+            "재발급 확인서",
+            "승인자"
+          ]
+        ],
+        "unavailable": []
+      },
+      "Q04": {
+        "action": "retry",
+        "query": "재발급 확인서 승인자",
+        "missing": [
+          [
+            "재발급 확인서",
+            "승인자"
+          ],
+          [
+            "출장비 지급",
+            "지급 담당"
+          ]
+        ],
+        "unavailable": []
+      },
+      "Q05": {
+        "action": "hold",
+        "query": null,
+        "missing": [
+          [
+            "출장비",
+            "한도"
+          ]
+        ],
+        "unavailable": [
+          [
+            "출장비",
+            "한도"
+          ]
+        ]
+      }
+    }
+  },
+  "sha256": "527f2e1cba3fb45191f45561db8761c40d489412a941d3239bf3e99940d564bd"
+}
