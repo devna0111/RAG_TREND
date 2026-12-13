@@ -1,0 +1,115 @@
+"""기초 파이프라인과 검색 실험의 입력·경계·출처를 확인한다."""
+
+from datetime import date
+from unittest import TestCase
+
+from rag_lab.evaluation import development_cases, precision_at_k, recall_at_k
+from rag_lab.foundations.pipeline import run_pipeline
+from rag_lab.foundations.step_01_load_documents import load_documents
+from rag_lab.foundations.step_02_chunk_documents import chunk_documents
+from rag_lab.foundations.step_03_embedding import embed
+from rag_lab.foundations.step_04_vector_search import cosine, vector_search
+from rag_lab.foundations.step_05_reranking import rerank
+from rag_lab.foundations.step_06_generation import build_prompt
+from rag_lab.graph_search import expand_neighbors, group_procedures
+from rag_lab.hybrid import bm25, fuse_rankings, retrieve
+from rag_lab.knowledge_graph import filter_versions, follow_path
+from rag_lab.ontology import FACTS, Fact, allows_relation
+from rag_lab.routing import BASELINE
+from rag_lab.tuning import choose_method, compare_methods
+
+
+class FoundationsTests(TestCase):
+    def test_document_and_question_tables_are_separate(self):
+        docs = load_documents()
+        self.assertEqual(list(docs), [f"D{i:02}" for i in range(1, 7)])
+        cases = development_cases()
+        self.assertEqual([case.case_id for case in cases], [f"Q{i:02}" for i in range(1, 6)])
+        for case in cases:
+            self.assertNotIn(case.question, " ".join(docs.values()))
+            self.assertTrue(all(group <= set(docs) for group in case.groups))
+
+    def test_chunk_bounds_and_no_trailing_duplicate(self):
+        docs = {"A": "가나다라마바사", "B": "", "C": "안녕"}
+        parts = chunk_documents(docs, size=4, overlap=1)
+        self.assertEqual([part.text for part in parts], ["가나다라", "라마바사", "안녕"])
+        for part in parts:
+            self.assertEqual(part.text, docs[part.doc_id][part.start:part.end])
+        for size, overlap in [(4, 4), (5, -1), (0, 0)]:
+            with self.assertRaises(ValueError):
+                chunk_documents(docs, size=size, overlap=overlap)
+
+    def test_embedding_and_cosine(self):
+        self.assertEqual(embed("A a A"), {"aa": 2})
+        self.assertAlmostEqual(cosine(embed("가나다"), embed("가나다")), 1)
+        self.assertEqual(cosine(embed(""), embed("승인")), 0)
+        self.assertEqual(cosine(embed("분실"), embed("잃어버림")), 0)
+
+    def test_reranking_reorders_only_supplied_candidates(self):
+        parts = chunk_documents({"A": "교통 요금", "B": "승인 절차"}, size=10, overlap=0)
+        self.assertEqual(rerank("승인", parts), [parts[1], parts[0]])
+        self.assertEqual(rerank("승인", parts[:1]), parts[:1])
+        self.assertFalse(vector_search("일주일", parts))
+        self.assertIn("승인 절차", build_prompt("누가?", parts))
+
+    def test_pipeline_cites_positions_and_abstains_on_empty_search(self):
+        self.assertIn("[D02 0:20]", run_pipeline("분실확인서 승인자", k=1))
+        self.assertIn("보류", run_pipeline("연차휴가"))
+        with self.assertRaises(ValueError):
+            run_pipeline("", k=0)
+
+
+class RetrievalTests(TestCase):
+    def test_type_validity_does_not_guarantee_trust(self):
+        self.assertTrue(all(allows_relation(fact) for fact in FACTS))
+        self.assertFalse(allows_relation(Fact("분실확인서", "승인자", "재무팀", "D06")))
+        incorrect = Fact("분실확인서", "승인자", "해외사업팀장", "D02")
+        self.assertTrue(allows_relation(incorrect))
+        self.assertNotIn(incorrect, FACTS)
+
+    def test_graph_alias_preserves_the_original_name(self):
+        relations = ["제출 필요", "승인자"]
+        exact = follow_path("해외 영수증 분실", relations, aliases={})
+        linked = follow_path("해외 영수증 분실", relations)
+        self.assertEqual(len(exact), 1)
+        self.assertEqual([f.doc_id for f in linked], ["D04", "D05"])
+        self.assertEqual(linked[0].value, "현지 업체의 재발급 확인서")
+        self.assertEqual(linked[-1].value, "해외사업팀장")
+        with self.assertRaises(ValueError):
+            follow_path("해외 영수증 분실", relations, facts=FACTS + tuple(exact))
+
+    def test_version_before_top_k(self):
+        ranking = ["V04", "V02", "V05", "V01", "V03", "V06"]
+        day = date(2026, 7, 1)
+        self.assertEqual(filter_versions(ranking[:3], day, "국내"), [])
+        self.assertEqual(filter_versions(ranking, day, "국내"), ["V01", "V03", "V06"])
+        self.assertEqual(filter_versions(ranking, date(2026, 6, 30), "국내"), ["V02", "V01", "V06"])
+        self.assertEqual(filter_versions(ranking, day, "해외"), ["V05", "V06"])
+
+    def test_graph_uses_only_available_neighbors(self):
+        subset = [fact for fact in FACTS if fact.doc_id != "D02"]
+        self.assertEqual(expand_neighbors(["D01"], facts=subset), ["D01"])
+        self.assertEqual(expand_neighbors(["D01", "D01"]), ["D01", "D02"])
+        self.assertEqual(group_procedures()["공통"], ["D06"])
+
+    def test_hybrid_and_missing_candidates(self):
+        self.assertEqual(bm25("사과", {"a": "우유", "b": "사과를 먹다"}), ["b"])
+        self.assertEqual(fuse_rankings([["D01", "D04"], ["D02", "D01"]]), ["D01", "D02", "D04"])
+        self.assertEqual(fuse_rankings([["B", "B", "A"], ["A"]]), ["A", "B"])
+        for method in ("bm25", "vector", "rrf", "rerank"):
+            self.assertEqual(retrieve("없는단어", method, {}), [])
+
+    def test_development_selection_is_order_independent(self):
+        scores = compare_methods()
+        self.assertTrue(all(set(row) == {"Q01", "Q02", "Q03", "Q04"} for row in scores.values()))
+        self.assertEqual(choose_method(scores), BASELINE)
+        self.assertEqual(choose_method(dict(reversed(scores.items()))), BASELINE)
+
+    def test_distinct_required_groups_and_duplicate_documents(self):
+        groups = [{"A", "A2"}, {"B"}]
+        self.assertEqual(recall_at_k(["A", "A2", "B"], groups, 2), 0.5)
+        self.assertEqual(recall_at_k(["A", "A2", "B"], groups, 3), 1)
+        self.assertEqual(precision_at_k(["A", "A"], {"A"}, 2), 0.5)
+        self.assertIsNone(recall_at_k(["A"], [], 3))
+        with self.assertRaises(ValueError):
+            recall_at_k(["A"], [set()], 1)
