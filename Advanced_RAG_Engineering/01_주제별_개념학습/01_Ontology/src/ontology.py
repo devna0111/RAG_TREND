@@ -45,7 +45,12 @@ def allows_relation(fact: Fact) -> bool:
     return SCHEMA.get(fact.relation) == actual
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """승인자 후보 세 가지의 유형 검사 결과와 원문 주석의 일치 여부를 비교한다."""
     for value in ("소속 부서장", "재무팀", "해외사업팀장"):
         claim = Fact("분실확인서", "승인자", value, "D02")
         print(value, "유형 통과", allows_relation(claim), "원문 주석과 일치", claim in FACTS)
+
+
+if __name__ == "__main__":
+    main()

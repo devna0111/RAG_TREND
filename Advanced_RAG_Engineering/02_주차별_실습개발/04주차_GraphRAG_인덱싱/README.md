@@ -66,7 +66,7 @@ python3 -m rag_lab.graph_search --relation 1
 python -m rag_lab.graph_search --relation 1
 ```
 
-[graph_search.py](../../rag_lab/graph_search.py)에서 `_load_relation_and_units`가 `relationships.csv`의 `text_unit_ids`를 `text_units.csv`의 `id`와 연결하는 과정을 읽는다. 예제 CSV에서는 작은따옴표로 감싼 ID들을 문자열에서 꺼낸다. Parquet에서 이미 목록으로 읽었다면 이 변환을 생략한다.
+[graph_search.py](../../01_주제별_개념학습/04_GraphRAG/src/graph_search.py)에서 `_load_relation_and_units`가 `relationships.csv`의 `text_unit_ids`를 `text_units.csv`의 `id`와 연결하는 과정을 읽는다. 예제 CSV에서는 작은따옴표로 감싼 ID들을 문자열에서 꺼낸다. Parquet에서 이미 목록으로 읽었다면 이 변환을 생략한다.
 
 한 번에 모든 표를 이해하려고 하기보다 다음 세 가지를 먼저 적는다.
 

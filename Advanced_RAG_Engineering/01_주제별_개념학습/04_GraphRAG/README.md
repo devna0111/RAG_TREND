@@ -2,7 +2,7 @@
 
 ← [Hybrid RAG](../03_Hybrid_RAG/README.md)　·　[학습계획](../../학습계획.md)　·　[공통 자료](../../학습계획.md#공통-실습-자료)　·　[실험 기록지](../../lab/실험기록.md)　·　[AutoRAG](../05_AutoRAG/README.md) →
 
-**[코드 실습 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · graph_search.py](../../rag_lab/graph_search.py)
+**[코드 실습 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · graph_search.py](./src/graph_search.py)　·　[코드 읽는 순서](./src/README.md)　·　[run.py](./run.py)
 
 텍스트 추출, 실제 예시 색인 추적, Basic·Local·Global 비교, 누락된 요약 복구, DRIFT 방식의 후속 질의를 다룹니다.
 

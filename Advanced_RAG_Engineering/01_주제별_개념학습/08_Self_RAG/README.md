@@ -1,6 +1,6 @@
 # 08 · Self-RAG
 
-**코드 실습**　[단계별 실습 노트북 5개](./실습/README.md)　·　[기존 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · verification.py](../../rag_lab/verification.py)
+**코드 실습**　[단계별 실습 노트북 5개](./실습/README.md)　·　[기존 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · verification.py](./src/verification.py)　·　[코드 읽는 순서](./src/README.md)　·　[run.py](./run.py)
 
 ← [Corrective RAG](../07_Corrective_RAG/README.md)　·　[학습계획](../../학습계획.md)　·　[공통 자료](../../학습계획.md#공통-실습-자료)　·　[실험 기록지](../../lab/실험기록.md)　·　[Agentic RAG](../09_Agentic_RAG/README.md) →
 

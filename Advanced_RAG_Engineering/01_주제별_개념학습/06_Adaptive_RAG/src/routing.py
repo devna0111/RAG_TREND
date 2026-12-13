@@ -51,8 +51,13 @@ def requested_fields(question: str) -> list[tuple[str, str]]:
     return fields or [("미지정", "확인 필요")]
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """개발 질문별로 첫 검색 경로와 답변에 필요한 관계를 출력한다."""
     from rag_lab.evaluation import development_cases
 
     for case in development_cases():
         print(case.case_id, choose_route(case.question), requested_fields(case.question))
+
+
+if __name__ == "__main__":
+    main()

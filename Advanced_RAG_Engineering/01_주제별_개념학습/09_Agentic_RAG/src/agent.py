@@ -66,10 +66,15 @@ def run_agent(question: str, search: Callable[[str], list[str]], *, route: str,
     }
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """미리 정한 검색 응답 두 번으로 인용과 종료 이유를 확인한다."""
     from pprint import pprint
 
     responses = iter([["D01", "D06", "D04"], ["D02", "D01"]])
     result = run_agent("국내 영수증 분실 시 필요 서류와 승인자는?",
                        lambda query: next(responses), route="mock")
     pprint(result, sort_dicts=False)
+
+
+if __name__ == "__main__":
+    main()

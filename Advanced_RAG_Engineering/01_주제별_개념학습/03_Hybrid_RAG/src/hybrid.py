@@ -64,7 +64,12 @@ def retrieve(question: str, method: str, documents: dict[str, str]) -> list[str]
     return [chunk.doc_id for chunk in rerank(question, [chunks[doc] for doc in fused])]
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """한 질문에 네 가지 검색 방식을 적용하고 원문 ID 순위를 출력한다."""
     docs = load_documents()
     for method in ("bm25", "vector", "rrf", "rerank"):
         print(method, retrieve("분실확인서 승인자", method, docs))
+
+
+if __name__ == "__main__":
+    main()

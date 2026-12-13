@@ -2,7 +2,7 @@
 
 ← [Multimodal RAG](../10_Multimodal_RAG/README.md)　·　[학습계획](../../학습계획.md)　·　[공통 자료](../../학습계획.md#공통-실습-자료)　·　[실험 기록지](../../lab/실험기록.md)　·　[Integrated RAG](../12_Integrated_RAG/README.md) →
 
-**[단계별 실습 노트북 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · evaluation.py](../../rag_lab/evaluation.py)
+**[단계별 실습 노트북 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · evaluation.py](./src/evaluation.py)　·　[코드 읽는 순서](./src/README.md)　·　[run.py](./run.py)
 
 > **무엇을 고정해야 검색과 답변의 차이를 설명할 수 있을까?**
 

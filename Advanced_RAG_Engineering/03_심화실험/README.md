@@ -22,7 +22,7 @@
 - **A** · 상위 3건만 꺼낸 뒤 조건을 확인한다.
 - **B** · 같은 순위에서 적용 가능한 후보를 남긴 뒤 상위 3건을 꺼낸다.
 
-`Advanced_RAG_Engineering`에서 Linux는 `python3`, Windows CMD는 `python`을 실행한다. `>>>`가 보이면 아래 코드를 입력하고 마지막에 빈 줄을 한 번 입력한다. [filter_versions](../rag_lab/knowledge_graph.py)가 개정 규정 파일에서 공포 상태, 적용 지역, 출발일을 검사한다.
+`Advanced_RAG_Engineering`에서 Linux는 `python3`, Windows CMD는 `python`을 실행한다. `>>>`가 보이면 아래 코드를 입력하고 마지막에 빈 줄을 한 번 입력한다. [filter_versions](../01_주제별_개념학습/02_Knowledge_Graph/src/knowledge_graph.py)가 개정 규정 파일에서 공포 상태, 적용 지역, 출발일을 검사한다.
 
 ```python
 from datetime import date

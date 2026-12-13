@@ -45,10 +45,15 @@ def filter_versions(ranking: list[str], departure: date, region: str) -> list[st
     return [doc for doc in ranking if is_applicable(metadata[doc], departure, region)]
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """서류 별칭의 유무와 출발일 변경이 근거 목록에 미치는 영향을 출력한다."""
     for mapping in ({}, ALIASES):
         path = follow_path("해외 영수증 분실", ["제출 필요", "승인자"], aliases=mapping)
         print([(edge.doc_id, edge.value) for edge in path])
     order = ["V04", "V02", "V05", "V01", "V03", "V06"]
     for day in (date(2026, 6, 30), date(2026, 7, 1)):
         print(day, filter_versions(order, day, "국내")[:3])
+
+
+if __name__ == "__main__":
+    main()

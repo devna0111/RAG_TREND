@@ -2,7 +2,7 @@
 
 ← [Agentic RAG](../09_Agentic_RAG/README.md)　·　[학습계획](../../학습계획.md)　·　[공통 자료](../../학습계획.md#공통-실습-자료)　·　[실험 기록지](../../lab/실험기록.md)　·　[RAG Evaluation](../11_RAG_Evaluation/README.md) →
 
-**[단계별 실습 노트북 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · tables.py](../../rag_lab/tables.py)
+**[단계별 실습 노트북 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[한도 조회 · tables.py](./src/tables.py)　·　[셀 좌표와 숫자 이미지 · table_layout.py](./src/table_layout.py)　·　[코드 읽는 순서](./src/README.md)　·　[run.py](./run.py)
 
 > **텍스트로 펴면 잃어버리는 표의 조건을 어떻게 찾을까?**
 

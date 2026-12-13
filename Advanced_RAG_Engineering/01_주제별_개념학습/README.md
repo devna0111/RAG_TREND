@@ -1,6 +1,6 @@
 # 01 · 주제별 개념학습
 
-[과정 홈](../README.md)　·　[00단원 Python 원본](./00_RAG_Foundations/src/README.md)　·　[학습 노트](../lab/README.md)　·　[심화실험](../03_심화실험/README.md)
+[과정 홈](../README.md)　·　[00~12단원 Python 원본](#주제별-코드)　·　[학습 노트](../lab/README.md)　·　[심화실험](../03_심화실험/README.md)
 
 처음에는 [00 기초 설명](./00_RAG_Foundations/README.md)을 읽고 [00 따라쓰기](./00_RAG_Foundations/따라쓰기.ipynb)를 여세요. 첫 목표는 **영수증 분실 규정은 찾았는데 승인자가 빠진 이유**를 검색 순위에서 찾아내는 것입니다.
 
@@ -38,6 +38,17 @@
 | [12 통합 RAG](./12_Integrated_RAG/실습/README.md) | `12-01` ~ `12-05` | 중단된 조회를 이어갈 때 중복 실행과 원문 버전 혼합을 어떻게 막을까? |
 
 ## 터미널에서 시작하기
+
+### 단원 폴더에서 바로 실행하기
+
+00~12단원 중 공부할 폴더를 열고 [코드 읽는 순서](#주제별-코드)를 보며 기본 예제를 실행하세요. [01 온톨로지](./01_Ontology/)라면 [run.py](./01_Ontology/run.py)가 [src/ontology.py](./01_Ontology/src/ontology.py)의 `main()`을 호출합니다. 출력에서 `재무팀`과 `해외사업팀장`이 각각 어느 검사에서 걸리는지 살펴보세요.
+
+- Linux 서버에서 `python3 run.py`
+- Windows CMD에서 `python run.py`
+
+[00단원](./00_RAG_Foundations/src/README.md)은 기본으로 원문을 읽습니다. `run.py` 뒤에 `chunks`, `compare`, `search`를 붙여 다른 실습도 선택할 수 있습니다.
+
+### 과정 폴더에서 노트북과 모듈 실행하기
 
 저장소 최상위에서 **사용 중인 환경의 명령만** 한 줄씩 실행하세요. 이미 `Advanced_RAG_Engineering`에 있다면 `cd` 줄을 건너뜁니다. 이후 명령도 이 폴더에서 실행합니다.
 
@@ -118,21 +129,25 @@ py -3.11 -m venv .venv
 
 ## 주제별 코드
 
-| 단원 | 따라 쓰고 바꿔 볼 부분 | 전체 실행 코드 |
+단원 이름을 누르면 `src/README.md`에서 코드를 읽는 순서와 실습 결과를 확인할 수 있습니다. 파일 이름을 누르면 Python 원본이 열립니다. 노트북의 `my_` 셀에서 먼저 연습하고, 다른 단원과 주차별 프로젝트에도 반영하려면 `src/`의 구현을 수정하세요.
+
+[rag_lab의 모듈 경로](../rag_lab/__init__.py)가 01~12단원의 `src/`를 연결합니다. 예를 들어 `from rag_lab.agent import run_agent`와 [09단원 실행기](./09_Agentic_RAG/run.py)는 같은 [agent.py](./09_Agentic_RAG/src/agent.py)를 사용합니다. 00단원은 [rag_lab.foundations](../rag_lab/foundations/__init__.py)로 연결합니다. 원본을 수정한 뒤에는 커널을 재시작하고 [회귀 테스트](#복습과-테스트)를 실행하세요.
+
+| 단원별 코드 안내 | 따라 쓰고 바꿔 볼 부분 | Python 원본 |
 |---|---|---|
-| 00 RAG 기초 | [두 글자씩 세고 인용 위치 복원하기](./00_RAG_Foundations/따라쓰기.ipynb) | [pipeline.py](./00_RAG_Foundations/src/pipeline.py) |
-| 01 온톨로지 | [승인자와 지급 담당의 유형 검사](./01_Ontology/따라쓰기.ipynb) | [ontology.py](../rag_lab/ontology.py) |
-| 02 지식그래프 | [서류 별칭과 개정일 전후 비교](./02_Knowledge_Graph/따라쓰기.ipynb) | [knowledge_graph.py](../rag_lab/knowledge_graph.py) |
-| 03 Hybrid RAG | [BM25와 문자 벡터 순위를 RRF로 결합](./03_Hybrid_RAG/따라쓰기.ipynb) | [hybrid.py](../rag_lab/hybrid.py) |
-| 04 GraphRAG | [이웃 문서 확장과 지역별 근거 모으기](./04_GraphRAG/따라쓰기.ipynb) | [graph_search.py](../rag_lab/graph_search.py) |
-| 05 AutoRAG | [네 가지 설정의 점수와 동점 처리](./05_AutoRAG/따라쓰기.ipynb) | [tuning.py](../rag_lab/tuning.py) |
-| 06 Adaptive RAG | [질문에서 첫 경로 선택하기](./06_Adaptive_RAG/따라쓰기.ipynb) | [routing.py](../rag_lab/routing.py) |
-| 07 Corrective RAG | [누락된 승인자만 재검색](./07_Corrective_RAG/따라쓰기.ipynb) | [correction.py](../rag_lab/correction.py) |
-| 08 Self-RAG | [출처 유무와 주장 지지 여부 구별](./08_Self_RAG/따라쓰기.ipynb) | [verification.py](../rag_lab/verification.py) |
-| 09 Agentic RAG | [중복, 시간 초과, 예산 소진에서 멈추기](./09_Agentic_RAG/따라쓰기.ipynb) | [agent.py](../rag_lab/agent.py) |
-| 10 Multimodal RAG | [표의 각주, 셀 위치, 금액 단위 확인](./10_Multimodal_RAG/따라쓰기.ipynb) | [tables.py](../rag_lab/tables.py) |
-| 11 RAG 평가 | [검색 재현율과 인용, 보류 분리](./11_RAG_Evaluation/따라쓰기.ipynb) | [evaluation.py](../rag_lab/evaluation.py) |
-| 12 통합 RAG | [같은 질문으로 A~D 비교](./12_Integrated_RAG/따라쓰기.ipynb) | [integrated.py](../rag_lab/integrated.py) |
+| [00 RAG 기초](./00_RAG_Foundations/src/README.md) | [두 글자씩 세고 인용 위치 복원하기](./00_RAG_Foundations/따라쓰기.ipynb) | [pipeline.py](./00_RAG_Foundations/src/pipeline.py) |
+| [01 온톨로지](./01_Ontology/src/README.md) | [승인자와 지급 담당의 유형 검사](./01_Ontology/따라쓰기.ipynb) | [ontology.py](./01_Ontology/src/ontology.py) |
+| [02 지식그래프](./02_Knowledge_Graph/src/README.md) | [서류 별칭과 개정일 전후 비교](./02_Knowledge_Graph/따라쓰기.ipynb) | [knowledge_graph.py](./02_Knowledge_Graph/src/knowledge_graph.py) |
+| [03 Hybrid RAG](./03_Hybrid_RAG/src/README.md) | [BM25와 문자 벡터 순위를 RRF로 결합](./03_Hybrid_RAG/따라쓰기.ipynb) | [hybrid.py](./03_Hybrid_RAG/src/hybrid.py) |
+| [04 GraphRAG](./04_GraphRAG/src/README.md) | [이웃 문서 확장과 지역별 근거 모으기](./04_GraphRAG/따라쓰기.ipynb) | [graph_search.py](./04_GraphRAG/src/graph_search.py) |
+| [05 AutoRAG](./05_AutoRAG/src/README.md) | [네 가지 설정의 점수와 동점 처리](./05_AutoRAG/따라쓰기.ipynb) | [tuning.py](./05_AutoRAG/src/tuning.py) |
+| [06 Adaptive RAG](./06_Adaptive_RAG/src/README.md) | [질문에서 첫 경로 선택하기](./06_Adaptive_RAG/따라쓰기.ipynb) | [routing.py](./06_Adaptive_RAG/src/routing.py) |
+| [07 Corrective RAG](./07_Corrective_RAG/src/README.md) | [누락된 승인자만 재검색](./07_Corrective_RAG/따라쓰기.ipynb) | [correction.py](./07_Corrective_RAG/src/correction.py) |
+| [08 Self-RAG](./08_Self_RAG/src/README.md) | [출처 유무와 주장 지지 여부 구별](./08_Self_RAG/따라쓰기.ipynb) | [verification.py](./08_Self_RAG/src/verification.py) |
+| [09 Agentic RAG](./09_Agentic_RAG/src/README.md) | [중복, 시간 초과, 예산 소진에서 멈추기](./09_Agentic_RAG/따라쓰기.ipynb) | [agent.py](./09_Agentic_RAG/src/agent.py) |
+| [10 Multimodal RAG](./10_Multimodal_RAG/src/README.md) | [표의 각주, 셀 위치, 금액 단위 확인](./10_Multimodal_RAG/따라쓰기.ipynb) | [tables.py](./10_Multimodal_RAG/src/tables.py) · [table_layout.py](./10_Multimodal_RAG/src/table_layout.py) |
+| [11 RAG 평가](./11_RAG_Evaluation/src/README.md) | [검색 재현율과 인용, 보류 분리](./11_RAG_Evaluation/따라쓰기.ipynb) | [evaluation.py](./11_RAG_Evaluation/src/evaluation.py) |
+| [12 통합 RAG](./12_Integrated_RAG/src/README.md) | [같은 질문으로 A~D 비교](./12_Integrated_RAG/따라쓰기.ipynb) | [integrated.py](./12_Integrated_RAG/src/integrated.py) |
 | 선택 · Univer 응용 4주 | [정산표 조회, 검산, 변경 제안과 사본 확인](../02_주차별_실습개발/09주차_Univer_아키텍처와_문서_모델/따라쓰기.ipynb) | [workbook.py](../rag_lab/workbook.py) |
 
 ### 00에서 처음 30분
@@ -148,7 +163,7 @@ py -3.11 -m venv .venv
 - [공통 자료](../학습계획.md#공통-실습-자료)에서 D01~D06만 검색합니다. Q는 연습과 평가에 씁니다. [개정 규정 V](../03_심화실험/개정규정.jsonl)와 [표 자료](./10_Multimodal_RAG/표자료.md)는 각각 다른 실험입니다.
 - 00 따라쓰기는 문자 빈도 벡터로 검색해서 인용과 프롬프트를 만듭니다. 추가 실습은 [미리 생성한 임베딩과 모델 응답](./00_RAG_Foundations/실습/datasets/README.md)으로 실제 검색 순위와 인용을 재현합니다. 기본 실행에는 모델과 API 키가 필요 없습니다. [로컬 모델 실습](./00_RAG_Foundations/실습/README.md#로컬-모델로-다시-실행하기)에서 직접 전환한 경우에만 Ollama를 호출합니다.
 - 04는 사람이 정리한 관계를 탐색하고 05는 작은 후보 목록을 직접 평가합니다. [참고 소스](../../README.md#참고-소스까지-함께-받기)를 받았다면 노트북의 선택 실습이나 터미널에서 [GraphRAG 관계와 원문](../02_주차별_실습개발/04주차_GraphRAG_인덱싱/README.md)과 [AutoRAG 단계별 결과](../02_주차별_실습개발/03주차_AutoRAG_검색_실험/README.md)를 확인할 수 있습니다. CSV가 없어도 기본 실습은 진행할 수 있습니다.
-- 06~09와 12는 제한된 어휘와 [원문 주석](../rag_lab/ontology.py)을 활용합니다. 지원하지 않는 표현이나 예외 조건을 놓칠 수 있습니다. `answered`는 코드가 인식한 항목을 채웠다는 뜻입니다. 인용의 의미와 실제 정답 여부는 원문으로 다시 확인합니다.
+- 06~09와 12는 제한된 어휘와 [원문 주석](./01_Ontology/src/ontology.py)을 활용합니다. 지원하지 않는 표현이나 예외 조건을 놓칠 수 있습니다. `answered`는 코드가 인식한 항목을 채웠다는 뜻입니다. 인용의 의미와 실제 정답 여부는 원문으로 다시 확인합니다.
 - 10은 마크다운 표에서 시작해 PDF 좌표와 작은 숫자 이미지까지 확인합니다. 선택 응용은 [출장정산 JSON](../02_주차별_실습개발/09주차_Univer_아키텍처와_문서_모델/출장정산.json)의 메모리 사본만 바꿉니다. 실제 엔진의 수식 계산은 [실습서 10](../02_주차별_실습개발/10주차_시트와_셀_수식_계산/README.md)에서 진행합니다.
 
 ## 복습과 테스트

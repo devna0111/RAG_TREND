@@ -35,7 +35,8 @@ def repair_query(missing: list[tuple[str, str]]) -> str | None:
     return f"{subject} {relation}"
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """처음 찾은 서류를 보존하고 누락된 승인자만 다시 검색한다."""
     from rag_lab.foundations.step_01_load_documents import load_documents
     from rag_lab.hybrid import retrieve
     from rag_lab.routing import BASELINE
@@ -49,3 +50,7 @@ if __name__ == "__main__":
         seen.extend(retrieve(query, BASELINE, load_documents())[:3])
     found, missing = inspect_evidence(question, seen)
     print("최종 근거", [(edge.value, edge.doc_id) for edge in found], "빈칸", missing)
+
+
+if __name__ == "__main__":
+    main()

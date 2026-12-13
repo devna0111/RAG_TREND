@@ -2,7 +2,7 @@
 
 ← [Knowledge Graph](../02_Knowledge_Graph/README.md)　·　[학습계획](../../학습계획.md)　·　[공통 자료](../../학습계획.md#공통-실습-자료)　·　[실험 기록지](../../lab/실험기록.md)　·　[GraphRAG](../04_GraphRAG/README.md) →
 
-**[코드 실습 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · hybrid.py](../../rag_lab/hybrid.py)
+**[코드 실습 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · hybrid.py](./src/hybrid.py)　·　[코드 읽는 순서](./src/README.md)　·　[run.py](./run.py)
 
 역색인, 실제 BM25 구현, RRF 비교, 검색기 장애 복구, 후속 질의까지 실습합니다.
 

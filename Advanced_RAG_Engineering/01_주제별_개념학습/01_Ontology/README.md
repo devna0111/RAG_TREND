@@ -2,7 +2,7 @@
 
 ← [RAG 기초](../00_RAG_Foundations/README.md)　·　[학습계획](../../학습계획.md)　·　[공통 자료](../../학습계획.md#공통-실습-자료)　·　[실험 기록지](../../lab/실험기록.md)　·　[Knowledge Graph](../02_Knowledge_Graph/README.md) →
 
-**[코드 실습 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · ontology.py](../../rag_lab/ontology.py)
+**[코드 실습 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · ontology.py](./src/ontology.py)　·　[코드 읽는 순서](./src/README.md)　·　[run.py](./run.py)
 
 유형 상속과 RDF, 검증 규칙 비교, 원문 변경 감지, 관계 기반 질문 처리까지 실습합니다.
 

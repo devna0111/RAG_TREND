@@ -49,7 +49,8 @@ def lookup_limit(year: int, region: str, boarding: time, *, period="1회") -> Li
     return None
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """연도와 탑승 시각에 따른 한도, 셀 주소와 전년 차이를 출력한다."""
     current = lookup_limit(2026, "국내", time(22))
     overseas = lookup_limit(2025, "해외", time(6))
     previous = lookup_limit(2025, "국내", time(22))
@@ -57,3 +58,7 @@ if __name__ == "__main__":
         print(result.page, result.cell, f"{result.won:,}원")
     print("전년 대비", f"{current.won - previous.won:,}원")
     print("누적 한도", lookup_limit(2026, "국내", time(22), period="하루"))
+
+
+if __name__ == "__main__":
+    main()

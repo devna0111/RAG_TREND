@@ -1,6 +1,6 @@
 # 06 · Adaptive RAG
 
-**코드 실습**　[단계별 실습 노트북 5개](./실습/README.md)　·　[기존 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · routing.py](../../rag_lab/routing.py)
+**코드 실습**　[단계별 실습 노트북 5개](./실습/README.md)　·　[기존 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · routing.py](./src/routing.py)　·　[코드 읽는 순서](./src/README.md)　·　[run.py](./run.py)
 
 ← [AutoRAG](../05_AutoRAG/README.md)　·　[학습계획](../../학습계획.md)　·　[공통 자료](../../학습계획.md#공통-실습-자료)　·　[실험 기록지](../../lab/실험기록.md)　·　[Corrective RAG](../07_Corrective_RAG/README.md) →
 

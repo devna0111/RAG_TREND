@@ -2,7 +2,7 @@
 
 ← [Ontology](../01_Ontology/README.md)　·　[학습계획](../../학습계획.md)　·　[공통 자료](../../학습계획.md#공통-실습-자료)　·　[실험 기록지](../../lab/실험기록.md)　·　[Hybrid RAG](../03_Hybrid_RAG/README.md) →
 
-**[코드 실습 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · knowledge_graph.py](../../rag_lab/knowledge_graph.py)
+**[코드 실습 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · knowledge_graph.py](./src/knowledge_graph.py)　·　[코드 읽는 순서](./src/README.md)　·　[run.py](./run.py)
 
 너비 우선 탐색과 SQLite·NetworkX, 별칭 비교, 개정일 충돌, 근거 변경의 영향을 다룹니다.
 

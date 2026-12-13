@@ -72,10 +72,15 @@ def abstention_score(status: str, groups) -> bool | None:
     return status == "abstained"
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """검색 개수에 따른 정밀도와 재현율을 비교하고 보류와 장애를 따로 채점한다."""
     result = ["D01", "D04", "D02"]
     for k in (2, 3):
         precision = precision_at_k(result, {"D01", "D02"}, k)
         recall = recall_at_k(result, [{"D01"}, {"D02"}], k)
         print(f"K={k}  Precision={precision:.2f}  Recall={recall:.2f}")
     print("근거 없음", [(s, abstention_score(s, [])) for s in ("abstained", "error")])
+
+
+if __name__ == "__main__":
+    main()

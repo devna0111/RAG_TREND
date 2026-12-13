@@ -27,7 +27,8 @@ def cite_verified(claims: list[Fact], document_ids: list[str], documents: dict[s
     return citations
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """네 가지 주장에 대해 인용 누락과 근거 불일치를 구분한다."""
     context = ["D01", "D06", "D03"]
     draft = [
         Fact("국내 영수증 분실", "제출 필요", "분실확인서", "D01"),
@@ -37,3 +38,7 @@ if __name__ == "__main__":
     ]
     for claim in draft:
         print(claim.value, verify_fact(claim, context))
+
+
+if __name__ == "__main__":
+    main()

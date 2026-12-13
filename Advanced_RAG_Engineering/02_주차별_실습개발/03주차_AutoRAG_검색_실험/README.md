@@ -24,9 +24,9 @@ python -m rag_lab.weekly --through 03
 
 ### 기준 검색기와 누락 근거 읽기
 
-1. [`run(history)`](./src/pipeline.py)은 질문만 [`retrieve()`](../../rag_lab/hybrid.py)에 전달한다. BM25, 두 글자 빈도 벡터, RRF, RRF 후 단어 일치 재순위화의 후보를 최대 다섯 개씩 `data.rankings`에 남긴다.
+1. [`run(history)`](./src/pipeline.py)은 질문만 [`retrieve()`](../../01_주제별_개념학습/03_Hybrid_RAG/src/hybrid.py)에 전달한다. BM25, 두 글자 빈도 벡터, RRF, RRF 후 단어 일치 재순위화의 후보를 최대 다섯 개씩 `data.rankings`에 남긴다.
 2. `score_ranking()`은 K 이내에서 지표를 계산한다. `data.scores.vector.Q02.below_k`에서 D02는 5위라 상위 3개에 들지 못했다. `data.scores.vector.Q04.absent`의 D05와 D06은 후보에 없어 순서만 바꿔서는 찾을 수 없다.
-3. [`choose_method()`](../../rag_lab/tuning.py)는 Q01~Q04의 문항별 재현율을 평균한다. 저장 예시에서 BM25는 0.5583, 나머지 세 방식은 0.6917이다. 동점이면 검색 채널이 적은 방식, 재정렬을 생략한 방식, 이름순으로 고른다. 4주차에는 `data.baseline`의 `vector`와 후보 순위가 넘어간다.
+3. [`choose_method()`](../../01_주제별_개념학습/05_AutoRAG/src/tuning.py)는 Q01~Q04의 문항별 재현율을 평균한다. 저장 예시에서 BM25는 0.5583, 나머지 세 방식은 0.6917이다. 동점이면 검색 채널이 적은 방식, 재정렬을 생략한 방식, 이름순으로 고른다. 4주차에는 `data.baseline`의 `vector`와 후보 순위가 넘어간다.
 
 이 결과는 규정 여섯 건으로 실행한 로컬 검색의 개발 점수다. Q05의 답변 보류 여부와 실제 모델의 품질·지연은 측정하지 않았다. 아래 실습서의 Legacy 설치와 실행은 별도 선택 실습이다.
 
@@ -76,7 +76,7 @@ python -m rag_lab.weekly --through 03
 
 ### 실습 1 · 이미 완료된 실험 읽기
 
-`Advanced_RAG_Engineering`에서 아래 명령 중 하나를 실행한다. [print_legacy_trial](../../rag_lab/tuning.py)이 저장소에 포함된 별도 실험의 [단계별 결과](../../[학습참고]/AutoRAG/legacy/tests/resources/result_project/0/summary.csv)와 질의 확장 후보를 읽는다.
+`Advanced_RAG_Engineering`에서 아래 명령 중 하나를 실행한다. [print_legacy_trial](../../01_주제별_개념학습/05_AutoRAG/src/tuning.py)이 저장소에 포함된 별도 실험의 [단계별 결과](../../[학습참고]/AutoRAG/legacy/tests/resources/result_project/0/summary.csv)와 질의 확장 후보를 읽는다.
 
 **Linux 서버**
 

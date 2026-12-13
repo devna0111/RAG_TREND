@@ -2,7 +2,7 @@
 
 ← [RAG Evaluation](../11_RAG_Evaluation/README.md)　·　[학습계획](../../학습계획.md)　·　[공통 자료](../../학습계획.md#공통-실습-자료)　·　[실험 기록지](../../lab/실험기록.md)
 
-**[단계별 실습 노트북 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · integrated.py](../../rag_lab/integrated.py)
+**[단계별 실습 노트북 5편](./실습/README.md)**　·　[기본 따라쓰기](./따라쓰기.ipynb)　·　[Python 구현 · integrated.py](./src/integrated.py)　·　[코드 읽는 순서](./src/README.md)　·　[run.py](./run.py)
 
 > **추가 비용을 들일 가치가 있는 단계만 남긴다면?**
 
