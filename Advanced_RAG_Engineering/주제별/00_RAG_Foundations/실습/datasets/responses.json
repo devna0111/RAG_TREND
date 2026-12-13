@@ -1,0 +1,60 @@
+{
+  "models": {
+    "bona/bge-m3-korean:latest": "684c72e10d11a821fe10845ad2ef3c43c0491998db946491b6705365476909af",
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "runs": [
+    {
+      "id": "Q01",
+      "prompt_sha256": "f5fc71ab6fc8b9a48d709e655682e97e9638991a1a445fd98812707377f56b51",
+      "candidates": [
+        "D03",
+        "D06",
+        "D01"
+      ],
+      "raw": "{\"evidence\":[{\"doc_id\":\"D03\",\"quote\":\"국내 출장비 정산 신청 기한은 복귀 후 7일 이내다.\"}]}"
+    },
+    {
+      "id": "Q02",
+      "prompt_sha256": "c32c2c6e111ef6e847cf2f53c908d414c54e9cd69b14a1df358b05d8cd01d7c8",
+      "candidates": [
+        "D01",
+        "D04",
+        "D02"
+      ],
+      "raw": "{\"evidence\":[{\"doc_id\":\"D01\",\"quote\":\"국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다.\"},{\"doc_id\":\"D02\",\"quote\":\"분실확인서는 소속 부서장이 승인한다.\"}]}"
+    },
+    {
+      "id": "Q03",
+      "prompt_sha256": "8786cf76b2c578a909a9efc045bc039c037384e7bfe3a4ec70736bb8a7eb7a47",
+      "candidates": [
+        "D04",
+        "D01",
+        "D02"
+      ],
+      "raw": "{\"evidence\":[]}"
+    },
+    {
+      "id": "Q04",
+      "prompt_sha256": "0fb9de63c82f4ca48f088be552a81d73e4bb73fbdc77680d0d45119efa8e872d",
+      "candidates": [
+        "D01",
+        "D04",
+        "D02",
+        "D03",
+        "D06"
+      ],
+      "raw": "{\"evidence\":[]}"
+    },
+    {
+      "id": "Q05",
+      "prompt_sha256": "8e5065f0adc434c1f830f1fa6591a7a0d373a5c8837a09a837faad1060292149",
+      "candidates": [
+        "D06",
+        "D03",
+        "D01"
+      ],
+      "raw": "{\"evidence\":[]}"
+    }
+  ]
+}

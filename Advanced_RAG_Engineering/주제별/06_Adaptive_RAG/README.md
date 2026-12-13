@@ -1,5 +1,7 @@
 # 06 · Adaptive RAG
 
+**코드 실습**　[단계별 실습 노트북 5개](./실습/README.md)　·　[기존 따라쓰기](./따라쓰기.ipynb)
+
 ← [AutoRAG](../05_AutoRAG/README.md)　·　[학습계획](../../학습계획.md)　·　[공통 자료](../../학습계획.md#공통-실습-자료)　·　[실험 기록지](../../실험기록.md)　·　[Corrective RAG](../07_Corrective_RAG/README.md) →
 
 > **처음부터 복잡한 검색이 필요한 질문을 고를 수 있을까?**

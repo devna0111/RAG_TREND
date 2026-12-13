@@ -1,0 +1,9 @@
+# Optional libraries for the complete notebook course on Python 3.11.
+-r 주제별/00_RAG_Foundations/실습/requirements.txt
+rdflib==7.1.4
+pyparsing==3.3.3
+networkx==3.5
+rank-bm25==0.2.2
+duckdb==1.4.2
+PyYAML==6.0.3
+pandas==2.2.3
