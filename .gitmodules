@@ -1,20 +1,20 @@
 [submodule "AItutor21-MindMap"]
-	path = AItutor21-MindMap
+	path = Advanced_RAG_Engineering/[학습참고]/AItutor21-MindMap
 	url = https://github.com/bryanshim/AItutor21-MindMap.git
 	branch = main
 [submodule "AutoRAG"]
-	path = AutoRAG
+	path = Advanced_RAG_Engineering/[학습참고]/AutoRAG
 	url = https://github.com/Marker-Inc-Korea/AutoRAG.git
 	branch = main
 [submodule "graphrag"]
-	path = graphrag
+	path = Advanced_RAG_Engineering/[학습참고]/graphrag
 	url = https://github.com/microsoft/graphrag.git
 	branch = main
 [submodule "univer"]
-	path = univer
+	path = Advanced_RAG_Engineering/[학습참고]/univer
 	url = https://github.com/dream-num/univer.git
 	branch = dev
 [submodule "univer-workspace"]
-	path = univer-workspace
+	path = Advanced_RAG_Engineering/[학습참고]/univer-workspace
 	url = https://github.com/dream-num/univer-workspace.git
 	branch = main

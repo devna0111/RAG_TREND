@@ -1,0 +1,6 @@
+{"doc_id":"V01","contents":"국내 출장 영수증을 분실한 직원은 분실확인서를 제출한다.","metadata":{"status":"공포","region":"국내","valid_from":"2026-01-01","valid_until":null}}
+{"doc_id":"V02","contents":"국내 출장 분실확인서는 소속 부서장이 승인한다.","metadata":{"status":"공포","region":"국내","valid_from":"2026-01-01","valid_until":"2026-07-01"}}
+{"doc_id":"V03","contents":"국내 출장 분실확인서는 운영지원팀장이 승인한다.","metadata":{"status":"공포","region":"국내","valid_from":"2026-07-01","valid_until":null}}
+{"doc_id":"V04","contents":"국내 출장 분실확인서는 재무팀장이 승인한다.","metadata":{"status":"초안","region":"국내","valid_from":"2026-07-01","valid_until":null}}
+{"doc_id":"V05","contents":"해외 출장 영수증을 분실하면 현지 업체의 재발급 확인서를 제출하고 해외사업팀장이 승인한다.","metadata":{"status":"공포","region":"해외","valid_from":"2026-01-01","valid_until":null}}
+{"doc_id":"V06","contents":"재무팀은 승인 완료 후 출장비를 지급한다.","metadata":{"status":"공포","region":"공통","valid_from":"2026-01-01","valid_until":null}}
