@@ -9,6 +9,8 @@
 | [1. 문서 로딩과 검색 대상](./notes/20261213_문서로딩_검색대상.md) | 질문과 정답표를 검색 대상에서 제외하고 원문 범위를 검산한다. | [inspect_documents.py](../01_주제별_개념학습/00_RAG_Foundations/src/inspect_documents.py) |
 | [2. 청크 분할과 겹침](./notes/20261213_청크분할_겹침.md) | ‘해당 서류’ 앞의 서류명이 인접한 청크에 남는지 확인한다. | [inspect_chunks.py](../01_주제별_개념학습/00_RAG_Foundations/src/inspect_chunks.py) |
 | [3. 세 가지 분할 방식](./notes/20261213_청크분할_세가지방식.md) | 같은 별책을 고정 크기, 재귀, 목차 기반으로 분할한다. | [00-03-02](../01_주제별_개념학습/00_RAG_Foundations/실습/03_Chunking/02_recursive_split.ipynb) |
+| [4. 부모 섹션과 청크 연결](./notes/20261213_부모섹션_청크연결.md) | 청크 크기가 달라지거나 제목이 반복될 때 부모 ID를 확인한다. | [00-03-04의 5절](../01_주제별_개념학습/00_RAG_Foundations/실습/03_Chunking/04_parent_windows.ipynb) |
+| [5. 중심 벡터로 청크 분할](./notes/20261225_중심벡터_청크분할.md) | 직전 문장 대신 청크의 평균을 비교할 때 국내·해외 규정의 경계가 어떻게 달라지는지 확인한다. | [00-03-03의 5~6절](../01_주제별_개념학습/00_RAG_Foundations/실습/03_Chunking/03_semantic_split.ipynb) |
 
 ## 다음 실험 남기기
 

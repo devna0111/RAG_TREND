@@ -10,6 +10,9 @@
 | 2. 별책 한 권 나누기 | [inspect_chunks.py](./inspect_chunks.py) → [step_02_chunk_documents.py](./step_02_chunk_documents.py) | `chunk_document()`에 넣은 크기와 겹침이 `start`, `end`에 미치는 영향 |
 | 3. 세 방식 비교하기 | [03-02 노트북](../실습/03_Chunking/02_recursive_split.ipynb) → [structured_chunking.py](./structured_chunking.py) | `split_by_priority()`의 재귀 종료 조건과 `iter_sections()`가 남기는 제목 경로 |
 | 4. 검색 입력과 원문 대조 | [Chunk.embedding_text](./step_02_chunk_documents.py) → [step_04_vector_search.py](./step_04_vector_search.py) | 검색 입력 앞에 제목이 붙어도 원문 인용 위치가 바뀌지 않는 이유 |
+| 5. 부모 절과 청크 연결 | [03-04 노트북 5절](../실습/03_Chunking/04_parent_windows.ipynb) → [Section](./step_02_chunk_documents.py) → [build_section_index()](./structured_chunking.py) | 청크를 만들 때 부모 ID를 기록하고 `sections_by_id[chunk.section_id]`로 부모를 찾는 과정 |
+| 6. 같은 절의 이웃 조회 | [03-04 노트북 7~8절](../실습/03_Chunking/04_parent_windows.ipynb) → [build_chunk_lookup()과 get_neighbor_chunks()](./structured_chunking.py) | 절 안에서 ID를 먼저 만든 뒤 앞뒤 조각을 연결하고, 검색된 ID 하나로 주변 문장을 읽는 과정 |
+| 7. 중심 벡터로 나누기 | [03-03 노트북 5~6절](../실습/03_Chunking/03_semantic_split.ipynb) → [segment_by_centroid()](./semantic_chunking.py) | 비교한 뒤에 누적합과 문장 수를 갱신하는 이유와 새 청크가 시작될 때의 값 |
 
 [별책 원문](../실습/datasets/manual.txt)에서 ‘해당 서류’를 찾는다. 고정 크기와 재귀 분할에서 그 앞의 서류명이 같은 조각에 남는지 확인한다. 목차를 붙인 경우에는 `text`와 `embedding_text`를 따로 출력해 비교한다.
 

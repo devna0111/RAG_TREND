@@ -92,7 +92,7 @@ py -3.11 -m venv .venv
 |---|---|---|
 | 00-03-01 | [겹침에 드는 비용](./03_Chunking/01_fixed_windows.ipynb) | 경계와 중복 비용 |
 | 00-03-02 | [고정 크기, 재귀, 목차 기반 분할 비교](./03_Chunking/02_recursive_split.ipynb) | 구분자 우선순위와 상위 제목 보강 |
-| 00-03-03 | [문장 유사도로 경계 찾기](./03_Chunking/03_semantic_split.ipynb) | 인접 문장 벡터의 유사도 |
+| 00-03-03 | [문장 유사도로 경계 찾기](./03_Chunking/03_semantic_split.ipynb) | 직전 문장과 현재 청크의 중심 벡터를 비교 기준으로 사용해 보기 |
 | 00-03-04 | [앞뒤 문맥을 안전하게 복구하기](./03_Chunking/04_parent_windows.ipynb) | 같은 문서·절 조건 |
 
 ### 04 · 임베딩

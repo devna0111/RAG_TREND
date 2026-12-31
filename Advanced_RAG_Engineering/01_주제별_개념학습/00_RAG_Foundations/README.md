@@ -9,6 +9,8 @@
 | 첫 Python 실습 | [규정 6건 읽기](./src/inspect_documents.py) → [원문 로더](./src/step_01_load_documents.py) | [검색할 청크와 원문 대조하기](../../lab/notes/20261213_문서로딩_검색대상.md) |
 | 두 번째 Python 실습 | [별책 읽기](./src/inspect_chunks.py) → [Document와 Chunk 분할](./src/step_02_chunk_documents.py) | [한 건을 여러 조각으로 나누고 겹침 비교하기](../../lab/notes/20261213_청크분할_겹침.md) |
 | 세 번째 Python 실습 | [00-03-02 따라쓰기](./실습/03_Chunking/02_recursive_split.ipynb) → [재귀·목차 기반 분할](./src/structured_chunking.py) | [고정 크기, 재귀, 목차 기반 분할의 결과와 한계](../../lab/notes/20261213_청크분할_세가지방식.md) |
+| 네 번째 Python 실습 | [00-03-04의 5~8절](./실습/03_Chunking/04_parent_windows.ipynb) → [Section과 Chunk](./src/step_02_chunk_documents.py) → [부모와 이웃 연결](./src/structured_chunking.py) | [부모 절과 인접 청크의 문맥 비교](../../lab/notes/20261213_부모섹션_청크연결.md) |
+| 다섯 번째 Python 실습 | [00-03-03의 5~6절](./실습/03_Chunking/03_semantic_split.ipynb) → [누적합으로 중심 구하기](./src/semantic_chunking.py) | [직전 문장과 중심 벡터의 분할 결과 비교](../../lab/notes/20261225_중심벡터_청크분할.md) |
 
 이 폴더(`00_RAG_Foundations`)에서 Python 3.11 이상으로 실행한다. 각 실습은 원하는 순서로 실행할 수 있다.
 
@@ -17,6 +19,8 @@
 | 원문과 청크 대조 | `python3 run.py documents` | `python run.py documents` |
 | 64자로 자르고 18자 겹치기 | `python3 run.py chunks` | `python run.py chunks` |
 | 분할 방식 세 가지 비교 | `python3 run.py compare` | `python run.py compare` |
+| 부모 절과 청크 연결 확인 | `python3 run.py sections` | `python run.py sections` |
+| 직전 문장과 중심 벡터 비교 | `python3 run.py semantic` | `python run.py semantic` |
 | 검색과 인용까지 실행 | `python3 run.py search` | `python run.py search` |
 
 `src/`의 파일을 수정하면 이 폴더의 실행기와 과정 폴더에서 실행하는 `python -m rag_lab.foundations.pipeline`이 같은 변경을 읽는다. 노트북으로 실습 중이라면 수정한 모듈을 다시 읽도록 커널을 재시작한다.
@@ -291,6 +295,19 @@ PDF 페이지에는 글꼴을 고르고 글자를 배치하거나 선과 이미�
 **이해 확인** · 검색 1위가 청크 1이고 2위가 해외 출장 규정이라면 `top_k=2`로 국내 출장 승인자를 확인할 수 있을까? 위 표에서 어떤 방법을 적용할지 골라 보자.
 
 위 순위는 설명용 가정이다. [LangChain 공식 문서](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter)는 분할할 때 목표로 하는 겹침 길이를 설명한다. [AutoRAG Legacy의 langchain_chunk_pure()](../../%5B학습참고%5D/AutoRAG/legacy/autorag/data/chunk/langchain_chunk.py)는 입력받은 분할기의 `create_documents()`를 호출한다. 검색 단위를 크게 잡는 접근은 [LongRAG 논문](https://arxiv.org/abs/2406.15319)에서 더 살펴볼 수 있다.
+
+##### 의미 기반 청크 분할 · 직전 문장과 비교할까, 지금까지 읽은 문장과 비교할까?
+
+앞 문장과 뒷문장이 조금씩 이어지더라도 처음에는 출장비, 끝에서는 퇴사 절차를 이야기할 수 있다. [03-03 실습](./실습/03_Chunking/03_semantic_split.ipynb)의 `segment()`는 직전 문장만 본다. [segment_by_centroid()](./src/semantic_chunking.py)는 지금까지 **현재 청크에 넣은 문장들**의 평균 벡터를 기준으로 다음 문장을 판단한다. 이 평균을 **중심 벡터(centroid)**라고 한다.
+
+1. 첫 문장의 벡터를 복사해 누적합으로 두고 문장 수를 1로 시작한다.
+2. 누적합의 각 값을 문장 수로 나누면 중심 벡터가 된다. 아직 넣지 않은 문장과 이 중심의 코사인 유사도를 구한다. 새 문장을 먼저 더하면 비교 기준이 그 문장 쪽으로 기운다.
+3. 유사도가 임계값 이상이면 같은 청크에 넣는다. 누적합에는 새 벡터를 한 번만 더하고 문장 수를 1 늘린다.
+4. 임계값보다 낮으면 그 문장부터 새 청크를 시작한다. 누적합은 새 문장의 벡터로, 문장 수는 1로 바꾼다.
+
+예를 들어 `[1, 0]`과 `[1, 1]`의 누적합은 `[2, 1]`, 중심은 `[1, 0.5]`다. 다음 문장이 `[0, 1]`일 때 직전 문장과의 유사도는 약 0.707, 중심과의 유사도는 약 0.447이다. 기준이 0.5이면 두 방법의 분할 위치가 달라진다.
+
+중심도 문장이 추가되면 움직인다. 국내·해외처럼 반드시 구분해야 할 제목이 있다면 먼저 섹션을 나누고, 각 섹션의 문장 ID만 따로 전달한다. 이 함수는 토큰 수나 제목을 직접 확인하지 않는다.
 
 #### 2-3. 메타데이터 — 어느 날짜의 규정을 검색할까?
 

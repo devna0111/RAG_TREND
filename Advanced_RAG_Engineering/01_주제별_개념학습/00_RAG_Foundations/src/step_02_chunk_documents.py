@@ -6,8 +6,33 @@ from .step_01_load_documents import Document
 
 
 @dataclass(frozen=True)
+class Section:
+    """한 문서 버전에서 제목 아래의 본문 범위를 나타낸다.
+
+    text에 본문을 저장해 부모 절만 조회해도 읽을 수 있다. 원문 대조용 위치도 남긴다.
+    start는 첫 글자의 위치이고 end는 마지막 글자 바로 다음 위치다.
+    """
+
+    section_id: str
+    doc_id: str
+    version: str
+    heading_path: tuple[str, ...]
+    start: int
+    end: int
+    text: str
+
+
+def make_chunk_id(doc_id: str, version: str, chunk_index: int) -> str:
+    """문서 ID, 버전, 문서 안에서 0부터 세는 순번을 한 ID로 묶는다."""
+    return f"{doc_id}_{version}_{chunk_index:04d}"
+
+
+@dataclass(frozen=True)
 class Chunk:
-    """같은 버전의 원문에서 text[start:end]로 복원할 수 있는 한 조각."""
+    """원문 한 조각과 부모 절, 같은 절에 있는 앞뒤 조각의 ID를 기록한다.
+
+    해당 방향에 이웃이 없으면 None이다. 절을 구분하지 않은 경우에는 세 ID 모두 None이다.
+    """
 
     doc_id: str
     start: int
@@ -16,6 +41,9 @@ class Chunk:
     version: str = "v1"
     chunk_index: int = 0
     heading_path: tuple[str, ...] = ()
+    section_id: str | None = None
+    prev_chunk_id: str | None = None
+    next_chunk_id: str | None = None
 
     @property
     def embedding_text(self) -> str:
@@ -27,7 +55,7 @@ class Chunk:
     @property
     def chunk_id(self) -> str:
         """문서 ID, 버전, 0부터 시작하는 순번으로 식별자를 만든다."""
-        return f"{self.doc_id}_{self.version}_{self.chunk_index:04d}"
+        return make_chunk_id(self.doc_id, self.version, self.chunk_index)
 
 
 def _validate_chunk_size(size: int, overlap: int) -> None:

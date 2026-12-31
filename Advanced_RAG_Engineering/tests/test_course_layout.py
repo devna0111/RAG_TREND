@@ -98,6 +98,7 @@ class CourseLayoutTests(TestCase):
             ("documents", "검색할 청크 6개"),
             ("chunks", "MANUAL_v1_0000"),
             ("compare", "C 목차"),
+            ("semantic", "[['A', 'B'], ['C', 'D']]"),
             ("search", "분실확인서는 소속 부서장이 승인한다."),
         ):
             with self.subTest(lesson=lesson):

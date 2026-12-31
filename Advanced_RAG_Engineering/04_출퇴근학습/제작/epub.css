@@ -1,0 +1,18 @@
+body { font-family: serif; line-height: 1.72; margin: 5%; overflow-wrap:anywhere; word-wrap:break-word }
+h1,h2,h3,h4,.label,.cap { font-family:sans-serif; line-height:1.45; page-break-after:avoid }
+h1 { font-size:1.7em; margin:0.5em 0 }
+h2 { font-size:1.22em; margin-top:1.6em }
+h3 { font-size:1.05em }
+.cap,.label { font-weight:bold; font-size:.87em; color:#26796b }
+.path,.route { font-size:.85em; font-family:sans-serif; word-break:break-all }
+blockquote { border-left:.22em solid #d36636; padding:.2em .8em; margin:1.25em 0 }
+pre,code { font-family:monospace; font-size:.87em; white-space:pre-wrap; word-break:break-all; overflow-wrap:anywhere }
+pre { border-left:2px solid #78938c; padding-left:.7em }
+pre code {font-size:1em}
+img,table {max-width:100%}
+td,th { padding:.3em; border-bottom:1px solid #829591 }
+table { border-collapse:collapse; width:100%; font-size:.9em; table-layout:fixed }
+ol,ul {padding-left:1.4em}
+li { margin:.48em 0 }
+section { page-break-before:always }
+hr {border:0;border-top:1px solid #87908d}
